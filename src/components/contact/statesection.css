@@ -1,0 +1,146 @@
+
+
+:root {
+
+  --main-text: #000000; 
+}
+
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.traningwhychoose-stat-section {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 0;
+    /* background-color: #ffffff; */
+}
+.traningwhychoose-stats-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;              /* center */
+    display: flex;
+    justify-content: space-between;  /* ⭐ key fix */
+    gap: 40px;                   /* safe gap */
+    padding: 35px 40px;
+}
+
+
+.traningwhychoose-stat {
+   flex-shrink: 0;
+    text-align: center;
+}
+
+.traningwhychoose-stat-number {
+ 
+  font-family: "WF Visual Sans";
+  font-size: 60px; 
+  font-weight: 500; 
+  color: #000000; 
+  margin-bottom: 4px;
+  white-space: nowrap;
+ 
+  line-height: 100%;
+  /* letter-spacing: 0.01em;  */
+}
+
+.traningwhychoose-stat-label {
+  
+  font-family: "WF Visual Sans";
+    font-weight: 400; 
+  font-size: 14px; 
+  color:#7D7D7D;
+  /* line-height: 1.5; */
+}
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+  .traningwhychoose-stats-container {
+    padding: 30px 40px;
+    gap: 30px;
+  }
+
+  .traningwhychoose-stat-number {
+    font-size: 48px;
+  }
+
+  .traningwhychoose-stat-label {
+    font-size: 13px;
+  }
+}
+
+/* Tablet Small & Mobile Landscape (481px - 768px) */
+@media (max-width: 768px) {
+  .traningwhychoose-stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 20px;
+    padding: 25px 30px;
+    justify-items: center;
+  }
+
+  .traningwhychoose-stat {
+    width: 100%;
+  }
+
+  .traningwhychoose-stat-number {
+    font-size: 42px;
+    margin-bottom: 6px;
+  }
+
+  .traningwhychoose-stat-label {
+    font-size: 12px;
+  }
+}
+
+/* Mobile (up to 480px) */
+@media (max-width: 480px) {
+  .traningwhychoose-stat-section {
+    padding: 15px 0;
+  }
+
+  .traningwhychoose-stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 15px;
+    padding: 20px 20px;
+  }
+
+  .traningwhychoose-stat-number {
+    font-size: 36px;
+    margin-bottom: 4px;
+  }
+
+  .traningwhychoose-stat-label {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+
+/* Very Small Mobile (up to 360px) */
+@media (max-width: 360px) {
+  .traningwhychoose-stats-container {
+    padding: 15px 15px;
+    gap: 20px 10px;
+  }
+
+  .traningwhychoose-stat-number {
+    font-size: 32px;
+  }
+
+  .traningwhychoose-stat-label {
+    font-size: 10px;
+  }
+}
+
+
+
+
+
+
+
+
+

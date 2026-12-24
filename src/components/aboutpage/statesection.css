@@ -1,0 +1,271 @@
+:root {
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #D9D9D9;
+  --playfair-fonts: "Playfair Display", serif;
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+@font-face {
+  font-family: "WF Visual Sans" !important;
+  src: url("/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+.grow-text {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #03045E;
+  font-size: 54px;
+}
+.grow-last3 {
+  display: inline-block;
+
+  /* 🔥 FORCE italic again */
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+
+  background: linear-gradient(
+    90deg,
+    #03045E 0%,
+    #5a189a 50%,
+    #FF006E 100%
+  );
+
+  background-size: 200% 100%;
+  background-position: left center;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+.stats-section {
+  width: 100%;
+  text-align: center;
+  /* padding: 40px 0; */
+  background: #fff;
+}
+
+/* Banner Image */
+.banner-wrapper {
+  width: 90%;
+  margin: auto;
+}
+
+.banner-img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 25px;
+  transform: scale(0.8); /* starting with small size */
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+
+/* Heading */
+.stats-heading {
+  margin: 40px 0;
+  color: #000;
+  font-family: "WF Visual Sans" !important;
+  font-weight: 500;
+
+}
+.stats-heading h2 {
+  font-size: 48px;          /* font increase */
+  font-weight: 600;
+  font-family: "WF Visual Sans" !important;
+  line-height: 1.05;        /* better spacing */
+  margin: 0;
+}
+.stats-heading h2 i {
+  font-style: italic;      /* grow together italic */
+}
+
+
+.stats-heading i {
+  font-weight: 500;
+  font-family: "Playfair Display", serif;
+
+}
+.stats-cards {
+  width: 90%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  text-align: center;
+  gap: 20px 25px;
+}
+
+.stats-card {
+  background: #FCFCFD;
+  padding: 25px 20px;
+  border-radius: 15px;
+  display: flex;
+  margin-left: 10px;
+
+  flex-direction: column;
+  align-items: start; /* keep number/title centered */
+  text-align: center; /* default for children */
+}
+/* .stats-card p{
+  font-weight: 500;
+    font-family: "WF Visual Sans" !important;
+} */
+.stats-card h1 {
+ font-family: WF Visual Sans;
+font-weight: 500;
+font-style: Regular;
+font-size: 60px;
+leading-trim: NONE;
+line-height: 100%;
+letter-spacing: 0%;
+
+}
+.title {
+ font-family: WF Visual Sans;
+font-weight: 400;
+font-style: Medium;
+font-size: 16px;
+leading-trim: NONE;
+line-height: 100%;
+letter-spacing: 1%;
+  color:#7D7D7D;
+}
+
+.desc {
+  color: #000000;
+  font-family: WF Visual Sans;
+  font-weight: 400;
+  /* font-style: Regular; */
+  font-size: 16px;
+  leading-trim: NONE;
+  margin: 12px auto 0;
+  margin-left: 30px;
+  text-align: left;
+}
+
+/* On very small cards, allow full width */
+@media (max-width: 425px) {
+  .desc {
+    /* max-width: 100%; */
+    padding: 0 6px;
+  }
+
+}
+@media (max-width: 320px) {
+  .desc {
+    /* max-width: 100%; */
+    padding: 0 6px;
+    margin-left: 22px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 375px) {
+  .desc {
+    /* max-width: 100%; */
+    padding: 0 6px;
+    margin-left: 22px;
+  }
+  .title{
+    font-size: 20px;
+  }
+  
+/* Heading */
+.stats-heading {
+  margin: 40px 20px;
+  color: #000;
+  font-family: "WF Visual Sans" !important;
+  font-weight: 500;
+
+}
+}
+/* Responsive */
+@media (max-width: 768px) {
+  .banner-img {
+    height: 250px;
+    margin-top: -25px;
+  }
+
+  .stats-heading h2 {
+    font-size: 22px;
+    /* line-height: 1.08; */
+  }
+
+  .stats-cards {
+    gap: 15px;
+  }
+
+  .stats-card {
+    width: 100%;
+  }
+    .stats-card h1 {
+  margin-top: -30px;
+  font-size: 50px;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+}
+
+
+@media (max-width: 768px) {
+  .grow-text {
+    font-size: 28px;   /* mobile size */
+    line-height: 1.1;
+  }
+
+  .grow-last3 {
+    font-size: 28px;   /* same as grow-text */
+  }
+}
+
+@media (max-width: 480px) {
+  .grow-text {
+    font-size: 24px;
+  }
+
+  .grow-last3 {
+    font-size: 24px;
+  }
+}
+
+
+/* 🔥 EXTRA TIGHT MOBILE FIX */
+@media (max-width: 480px) {
+
+  .stats-card {
+    padding-top: 10px;     /* 👈 card top space reduce */
+    padding-bottom: 10px;  /* 👈 card bottom space reduce */
+  }
+
+  .stats-card h1 {
+    margin-top: 0;
+    margin-bottom: 2px;    /* 👈 number → title gap tight */
+  }
+
+  .title {
+    margin-top: 0;
+    margin-bottom: 2px;    /* 👈 title → desc gap reduce */
+    line-height: 1.1;
+  }
+
+  .desc {
+    margin-top: 2px;       /* 👈 MAIN FIX (was 6–12px before) */
+    padding-top: 0;
+  }
+}

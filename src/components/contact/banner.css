@@ -1,0 +1,1503 @@
+/* Custom CSS Variables - எளிமைக்காக ஸ்கிரீன்ஷாட்டில் உள்ள வண்ணங்களைப் பயன்படுத்துகிறேன் */
+:root {
+    --primary-indigo: #0d0f53;
+    --secondary-magenta: #d7105a;
+    --dark-text: #2c2c2c;
+    --light-text: #ffffff;
+    --border-color: #e0e0e0;
+    --gradient-start: #03045E;
+    --gradient-end: #FF006E;
+}
+
+
+/* ------------------ 1. Navbar Styling ------------------ */
+.contact-navbar {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: var(--light-text);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: -15px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo-text {
+    color: var(--primary-indigo);
+}
+
+.logo-subtext {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-text);
+    margin-left: 25px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-magenta);
+}
+
+.nav-cta-btn {
+    background: var(--primary-indigo);
+    color: var(--light-text);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.nav-cta-btn:hover {
+    background: #1e2069;
+}
+
+
+/* ------------------ 2. Main Contact Section Styling ------------------ */
+
+/* Background wrapper */
+.contact-wrapper {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 100px 0 0px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* absolutely-positioned banner background placed under the card/navbar */
+.contact-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Main container (The Card) */
+.contact-container {
+    width: 90%;
+    max-width: 1440px;
+    display: flex;
+    background: var(--light-text);
+    border-radius: 30px;
+    overflow: hidden;
+    padding: 0;
+    margin-top: 35px;
+    margin-bottom: 0;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.left-section {
+    width: 615px;
+    height: 880px;
+    background: linear-gradient(159.72deg, #03045E 20.12%, #FF006E 100%);
+    padding: 50px;
+    color: var(--light-text);
+}
+
+.left-section .title {
+    font-family: 'WF Visual Sans', sans-serif;
+    font-weight: 500;          
+    font-style: normal;
+    font-size: 38px;
+    line-height: 60px;
+    letter-spacing: 1%;
+    margin-bottom: 50px;
+    color: var(--light-text);
+}
+.left-section .title .highlight {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;           
+    font-style: italic;
+    font-size: 45px;
+    line-height: 60px;
+    letter-spacing: 1%;
+    margin-left: 8px;
+    color: var(--light-text);
+    
+}
+.left-section .title span {
+    font-style: "WF Visual Sans";
+    font-weight: 300;
+    font-size: 25px;
+}
+
+
+.benefit-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.benefit-card .icon {
+
+    color: var(--light-text);
+    background: transparent;
+    border-radius: 4px;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    margin-top: 2px;
+}
+
+.benefit-card h4 {
+     font-family: "WF Visual Sans"; 
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #fff;
+}
+
+.benefit-card  p {
+     font-family: "WF Visual Sans"; 
+    font-weight: 400;
+    margin: 0;
+    opacity: 0.85;
+    font-size: 14px;
+     color: #fff
+    
+}
+
+
+.right-section {
+    width: 800px;
+    padding: 45px 55px;
+    background: #ffffff;
+}
+
+.connect-title {
+    font-family: "WF Visual Sans"; 
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #444;
+}
+
+.toggle-options {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 30px;
+    width: 100%;
+    background: #f0f0f0;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.toggle-btn {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+  
+    background: transparent;
+   font-family: "WF Visual Sans"; 
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+ 
+    background: var(--light-text);
+    color: var(--dark-text);
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    
+}
+
+/* Inputs */
+.input-group,
+.phone-row {
+    margin-bottom: 20px;
+}
+
+.input-group input,
+.phone-row input,
+.phone-row select {
+    width: 100%;
+    padding: 14px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 15px;
+    color: var(--dark-text);
+    box-shadow: none;
+    outline: none;
+    transition: border-color 0.3s;
+    background: var(--light-text);
+}
+
+.input-group input:focus,
+.phone-row input:focus,
+.phone-row select:focus {
+    border-color: var(--primary-indigo);
+}
+
+/* Placeholder style */
+.input-group input::placeholder,
+.phone-row input::placeholder {
+    color: #999;
+    font-size: 14px;
+}
+
+.phone-row {
+    display: flex;
+    gap: 10px;
+}
+
+.phone-row select {
+    width: 30%;
+    appearance: none;
+    padding-right: 35px;
+    background: var(--light-text) url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="292.4" height="292.4" viewBox="0 0 292.4 292.4"><path fill="#666666" d="M287 69.4a17.6 17.6 0 0 0-24.8 0L146.2 185.6 30.2 69.4a17.6 17.6 0 0 0-24.8 24.8l130 130c6.8 6.8 17.6 6.8 24.8 0l130-130a17.6 17.6 0 0 0 0-24.8z"/></svg>') no-repeat right 15px center;
+    background-size: 12px;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 15px 0;
+    background: var(--primary-indigo);
+    color: var(--light-text);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background: #1e2069;
+}
+
+/* Footer Text */
+.footer-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #888;
+}
+
+.banner-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    z-index: 0;
+}
+.form-label {
+    font-family: "WF Visual Sans"; 
+    font-weight: 600;
+    font-size: 16px;
+    color: #7d7d7d;
+    margin-bottom: 10px;
+}
+/* WRAPPER */
+.toggle-wrapper {
+    width: 100%;
+   background-color: white;
+    padding: 6px;
+    border-radius: 10px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+
+}
+
+/* Default button */
+.toggle-btn {
+    font-family: "WF Visual Sans"; 
+    font-weight: 500;
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cfcfcf;
+    gap: 8px;
+}
+
+.toggle-btn.active {
+    font-family: "WF Visual Sans"; 
+    font-weight: 500;
+    background: #03045E;
+    color: #ffffff;       
+}
+
+
+
+
+
+
+/* Labels For Inputs */
+.input-title {
+    font-family: "WF Visual Sans"; 
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #000;
+    display: block;
+}
+
+/* Input Box */
+.form-input {
+    font-family: "WF Visual Sans"; 
+    font-weight: 400;
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #cfcfcf;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Phone Row */
+.phone-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.phone-select {
+    font-family: "WF Visual Sans"; 
+    font-weight: 300;
+    width: 20%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #cfcfcf;
+    font-size: 15px;
+}
+
+.phone-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background: #fff !important;
+  background-image: none !important;
+
+  text-align: center;        /* 🔥 text center */
+  text-align-last: center;  /* 🔥 select special fix */
+
+  padding-left: 0;          /* 🔥 equal left */
+  padding-right: 0;         /* 🔥 equal right */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: default;
+}
+
+
+.phone-number {
+    font-family: "WF Visual Sans"; 
+    font-weight: 300;
+    width: 68%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #cfcfcf;
+    font-size: 15px;
+}
+
+/* Submit Button */
+.submit-btn {
+    font-family: "WF Visual Sans"; 
+    font-weight: 600;
+    width: 100%;
+    padding: 15px 0;
+    background: #0d0f53;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Footer note */
+.footer-note {
+    font-family: "WF Visual Sans";
+    font-weight: 400;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #777;
+}
+.icon-box {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    border-radius: 16px;
+    background: #FF006E33;   /* Your required color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-box .icon {
+    color: #ffffff;    
+
+    width: 28px;
+    height: 28px;
+    stroke-width: 1.8;
+}
+.form-input::placeholder,
+.phone-number::placeholder {
+  font-family: "WF Visual Sans";
+  font-weight: 400;
+  font-size: 14px;
+  color: #999;
+}
+
+
+/* Email, name, interest – autofill consistency */
+.form-input {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+/* Phone select (India +91) text */
+.phone-select {
+  font-family: "WF Visual Sans";
+  font-weight: 400;
+  font-size: 14px;
+  color: #444;
+}
+/* ============================================ */
+/* TABLET RESPONSIVE (768px - 1024px)          */
+/* ============================================ */
+@media (max-width: 1024px) {
+    .contact-wrapper {
+        padding: 80px 15px 60px;
+    }
+
+    .banner-image {
+        height: 450px;
+    }
+
+    .contact-container {
+        width: 90%;
+        max-width: 1024px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 25px;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .left-section,
+    .right-section {
+        padding: 40px;
+        flex: 1;
+        width: auto;
+        height: auto;
+    }
+
+    .left-section {
+        width: auto;
+        height: auto;
+    }
+
+    .left-section .title {
+        font-size: 32px;
+        margin-bottom: 35px;
+    }
+
+    .left-section .title .highlight {
+        font-size: 38px;
+    }
+
+    .icon-box {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+    }
+
+    .benefit-card h4 {
+        font-size: 17px;
+    }
+
+    .benefit-card p {
+        font-size: 13px;
+    }
+
+    .connect-title {
+        font-size: 26px;
+    }
+
+    .nav-links a {
+        margin-left: 20px;
+        font-size: 14px;
+    }
+}
+
+/* ============================================ */
+/* TABLET SMALL (600px - 768px)                */
+/* ============================================ */
+@media (max-width: 768px) {
+    .contact-navbar {
+        width: 95%;
+        padding: 12px 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-subtext {
+        font-size: 12px;
+    }
+
+    .nav-links a {
+        margin-left: 15px;
+        font-size: 13px;
+    }
+
+    .nav-cta-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        margin-left: 15px;
+    }
+
+    .contact-wrapper {
+        padding: 60px 10px 50px;
+    }
+
+    .banner-image {
+        height: 350px;
+    }
+
+    .contact-container {
+        flex-direction: column;
+        width: 95%;
+        border-radius: 20px;
+    }
+
+    .left-section,
+    .right-section {
+        width: 100%;
+        padding: 35px 30px;
+    }
+
+    .left-section .title {
+        font-size: 30px;
+        line-height: 1.3;
+        margin-bottom: 35px;
+    }
+
+    .left-section .title .highlight {
+        font-size: 36px;
+    }
+
+    .left-section .title span {
+        font-size: 22px;
+    }
+
+    .icon-box {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+    }
+
+    .benefit-card {
+        margin-bottom: 30px;
+    }
+
+    .benefit-card h4 {
+        font-size: 17px;
+    }
+
+    .benefit-card p {
+        font-size: 13px;
+    }
+
+    .connect-title {
+        font-size: 26px;
+        margin-bottom: 28px;
+    }
+
+    .toggle-wrapper {
+        gap: 6px;
+    }
+
+    .toggle-btn {
+        font-size: 14px;
+        padding: 11px;
+    }
+
+    .right-section {
+        order: 1;   /* ✅ FIRST */
+    }
+
+    .left-section {
+        order: 2;   /* ✅ SECOND */
+    }
+}
+
+/* ============================================ */
+/* MOBILE (481px - 600px)                      */
+/* ============================================ */
+@media (max-width: 600px) {
+    .contact-navbar {
+        display: none;
+    }
+
+    .contact-wrapper {
+        padding: 0;
+        min-height: auto;
+    }
+
+  .banner-image {
+    height: 220px;   /* 🔥 tablet-maari kammi */
+    position: relative;
+  }
+
+
+
+  .contact-container {
+    width: 94%;
+    margin-left: auto;
+    margin-right: auto;
+
+    margin-top: -110px;   /* 🔥 overlap like tablet */
+    border-radius: 22px;  /* 🔥 tablet feel */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+    padding: 0;
+    overflow: hidden;
+  }
+
+
+    .left-section {
+        padding: 30px 25px;
+        border-radius: 0;
+    /* width: 615px; */
+  height: auto;        /* ✅ content-ku equal height */
+  min-height: unset;  /* ✅ force remove */
+    /* background: linear-gradient(159.72deg, #03045E 20.12%, #FF006E 100%); */
+    /* padding: 50px; */
+    /* color: var(--light-text); */
+   }
+
+    .left-section .title {
+        font-size: 28px;
+        line-height: 1.3;
+        margin-bottom: 30px;
+    }
+
+    .left-section .title .highlight {
+        font-size: 34px;
+    }
+
+    .left-section .title span {
+        font-size: 20px;
+    }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        border-radius: 12px;
+    }
+
+    .icon-box .icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .benefit-card {
+        margin-bottom: 25px;
+        gap: 12px;
+    }
+
+    .benefit-card h4 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .benefit-card p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .right-section {
+        padding: 30px 25px;
+    }
+
+    .connect-title {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+
+    .toggle-wrapper {
+        flex-direction: row;
+        gap: 6px;
+    }
+
+    .form-input,
+    .phone-number,
+    .phone-select {
+
+        padding: 13px 14px;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .input-title {
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .submit-btn {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .footer-note {
+        font-size: 12px;
+    }
+}
+
+/* ============================================ */
+/* MOBILE SMALL (320px - 480px)                */
+/* ============================================ */
+@media (max-width: 480px) {
+    .banner-image {
+        height: 240px;
+    }
+
+    .left-section {
+        padding: 25px 20px;
+    }
+
+    .left-section .title {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 25px;
+    }
+
+    .left-section .title .highlight {
+        font-size: 30px;
+    }
+
+    .left-section .title span {
+        font-size: 18px;
+    }
+
+    .icon-box {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        border-radius: 10px;
+    }
+
+    .icon-box .icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .benefit-card {
+        margin-bottom: 22px;
+        gap: 10px;
+    }
+
+    .benefit-card h4 {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .benefit-card p {
+        font-size: 12px;
+    }
+
+    .right-section {
+        padding: 25px 20px;
+    }
+
+    .connect-title {
+        font-size: 22px;
+        margin-bottom: 22px;
+    }
+
+    .toggle-wrapper {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .toggle-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .form-input,
+    .phone-number,
+    .phone-select {
+        padding: 12px 13px;
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .phone-input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .phone-select,
+    .phone-number {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .submit-btn {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .footer-note {
+        font-size: 11px;
+        margin-top: 12px;
+    }
+}
+
+/* ============================================ */
+/* VERY SMALL MOBILE (max 360px)               */
+/* ============================================ */
+@media (max-width: 360px) {
+    .banner-image {
+        height: 200px;
+    }
+
+    .left-section {
+        padding: 20px 15px;
+    }
+
+    .left-section .title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .left-section .title .highlight {
+        font-size: 28px;
+    }
+
+    .left-section .title span {
+        font-size: 16px;
+    }
+
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+    }
+
+    .icon-box .icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .benefit-card h4 {
+        font-size: 14px;
+    }
+
+    .benefit-card p {
+        font-size: 11px;
+    }
+
+    .right-section {
+        padding: 20px 15px;
+    }
+
+    .connect-title {
+        font-size: 20px;
+    }
+
+    .form-input,
+    .phone-number,
+    .phone-select {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+}
+
+/* ============================================
+   MODERN SUCCESS POPUP STYLES
+   ============================================ */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+
+.popup-overlay.active {
+  opacity: 1;
+}
+
+.popup-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24px;
+  padding: 20px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  transform: scale(0.7) translateY(50px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.popup-card.active {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Close button */
+.popup-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.popup-close-btn {
+  z-index: 10001;        /* 🔥 overlay mela iruka */
+  pointer-events: auto; /* 🔥 click block aagakoodathu */
+}
+
+.popup-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+/* Icon with animated rings */
+.popup-icon-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-ring {
+  position: absolute;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: ringPulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.popup-ring-1 {
+  width: 80px;
+  height: 80px;
+  animation-delay: 0s;
+}
+
+.popup-ring-2 {
+  width: 100px;
+  height: 100px;
+  animation-delay: 0.3s;
+}
+
+.popup-ring-3 {
+  width: 120px;
+  height: 120px;
+  animation-delay: 0.6s;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.popup-success-icon {
+  background: white;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667eea;
+  position: relative;
+  z-index: 1;
+  animation: iconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes iconBounce {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Sparkles */
+.popup-sparkle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  animation: sparkleFloat 3s ease-in-out infinite;
+}
+
+.popup-sparkle-1 {
+  top: 60px;
+  left: 40px;
+  animation-delay: 0s;
+}
+
+.popup-sparkle-2 {
+  top: 80px;
+  right: 50px;
+  animation-delay: 0.5s;
+}
+
+.popup-sparkle-3 {
+  bottom: 140px;
+  left: 60px;
+  animation-delay: 1s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+/* Content */
+.popup-title {
+      font-family: "WF Visual Sans";
+
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  text-align: center;
+  animation: slideUp 0.6s ease 0.4s backwards;
+}
+
+.popup-message {
+      font-family: "WF Visual Sans";
+font-weight: 300;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  margin: 0 0 32px;
+  animation: slideUp 0.6s ease 0.5s backwards;
+}
+
+.popup-user-name {
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-underline-offset: 3px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button */
+.popup-action-btn {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 16px 48px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease 0.6s backwards;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.popup-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.popup-action-btn:active {
+  transform: translateY(0);
+}
+
+.popup-btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.popup-action-btn:hover .popup-btn-shine {
+  left: 100%;
+}
+
+/* Decorative orbs */
+.popup-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.3;
+  animation: orbFloat 6s ease-in-out infinite;
+}
+
+.popup-orb-1 {
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.3);
+  top: -50px;
+  right: -50px;
+  animation-delay: 0s;
+}
+
+.popup-orb-2 {
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.2);
+  bottom: -30px;
+  left: -30px;
+  animation-delay: 3s;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, 20px) scale(1.1);
+  }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .popup-card {
+    padding: 40px 24px;
+  }
+
+  .popup-title {
+    font-size: 24px;
+  }
+
+  .popup-message {
+    font-size: 15px;
+  }
+
+  .popup-icon-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .popup-success-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .popup-ring-1 {
+    width: 70px;
+    height: 70px;
+  }
+
+  .popup-ring-2 {
+    width: 85px;
+    height: 85px;
+  }
+
+  .popup-ring-3 {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .left-section {
+    height: auto !important;      /* 🔥 FIX */
+    min-height: unset !important; /* 🔥 FIX */
+    padding-bottom: 30px;         /* 🔥 small gap only */
+  }
+}
+/* ============================= */
+/* 1024px LAYOUT - MAINTAIN SIDE BY SIDE */
+/* ============================= */
+
+@media (min-width: 992px) and (max-width: 1024px) {
+  .contact-container {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .left-section {
+    flex: 1;
+    width: auto;
+    height: auto;
+    padding: 40px 35px;
+  }
+
+  .right-section {
+    flex: 1;
+    width: auto;
+    padding: 40px 35px;
+  }
+
+  .left-section .title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .left-section .title .highlight {
+    font-size: 32px;
+  }
+
+  .benefit-card {
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  .icon-box {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+  }
+
+  .benefit-card h4 {
+    font-size: 16px;
+  }
+
+  .benefit-card p {
+    font-size: 12px;
+  }
+
+  .connect-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .form-input,
+  .phone-number {
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .phone-select {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+/* ============================= */
+/* MOBILE + TABLET ORDER FIX (Below 768px)   */
+/* ============================= */
+
+@media (max-width: 767px) {
+  .contact-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .right-section {
+    order: 1;   /* ✅ FIRST */
+  }
+
+  .left-section {
+    order: 2;   /* ✅ SECOND */
+  }
+}
+
+/* wrapper */
+.phone-input-wrapper {
+  position: relative;
+  width: 68%;
+}
+
+/* +91 inside input */
+.country-code {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #444;
+  pointer-events: none;
+}
+
+/* input padding adjust */
+.phone-input-wrapper .phone-number {
+  padding-left: 48px; /* space for +91 */
+}
+
+/* 🔥 MOBILE ONLY */
+@media (max-width: 600px) {
+
+  /* remove India +91 box */
+  .phone-select {
+    display: none;
+  }
+
+  /* make phone input full width */
+  .phone-input-wrapper {
+    width: 100%;
+  }
+}
+/* Default: hide +91 inside input (Laptop / Desktop) */
+.country-code {
+  display: none;
+}
+@media (max-width: 600px) {
+
+  /* remove India +91 box */
+  .phone-select {
+    display: none;
+  }
+
+  .phone-input-wrapper {
+    width: 100%;
+    position: relative;
+  }
+
+  /* +91 left inside input */
+  .country-code {
+    display: block;
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 13px;
+    font-weight: 300;     /* 🔥 lite */
+    color: #aaa;          /* 🔥 lite grey */
+    pointer-events: none;
+  }
+
+  /* input text & placeholder start after +91 */
+  .phone-input-wrapper .phone-number {
+    padding-left: 8px;   /* 🔥 space for +91 */
+    text-align: left;
+  }
+}

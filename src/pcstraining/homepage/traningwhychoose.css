@@ -1,0 +1,289 @@
+
+:root {
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #D9D9D9;
+  --playfair-fonts: "Playfair Display", serif;
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+/* Global reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+
+/* Custom font */
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.traningwhychoose {
+  padding: 64px 24px 40px;
+  background-color: #ffffff;
+  font-family: "WF Visual Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.traningwhychoose-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 100px;
+}
+
+/* Left image side */
+.traningwhychoose-left {
+  flex: 0 0 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.traningwhychoose-image-wrapper {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.traningwhychoose-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right content side */
+.traningwhychoose-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.traningwhychoose-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.traningwhychoose-title {
+   font-family: "WF Visual Sans";
+  font-size: 42px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: #020617;
+  margin: 0 0 16px;
+}
+
+.traningwhychoose-title-highlight {
+  font-family: var(--playfair-fonts);
+  font-style: italic;
+  font-weight: 600;
+  padding-left: 5px;
+  background: linear-gradient(90deg, #03045E 0%, #FF006E 100%);
+  -webkit-background-clip: text;
+  /* background-clip: text; */
+  color: transparent;
+}
+
+.traningwhychoose-description {
+ font-family: "WF Visual Sans";
+  font-size: 16px;
+  /* line-height: 1.7; */
+  color: black;
+  font-weight: 600;
+  margin: 24px 0px;
+  max-width: 520px;
+}
+
+/* Features list */
+.traningwhychoose-features {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.traningwhychoose-feature {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.traningwhychoose-feature-icon  {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #03045E1A;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+.traningwhychoose-feature-icon img{
+    width: 14px;
+  height: 14px;
+}
+.traningwhychoose-feature-text {
+  flex: 1;
+}
+
+.traningwhychoose-feature-title {
+   font-family: "WF Visual Sans";
+
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.traningwhychoose-feature-description {
+   font-family: "WF Visual Sans";
+font-weight: 400;
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Stats row */
+.traningwhychoose-stats {
+  max-width: 1180px;
+  margin: 40px auto 0;
+  padding-top: 24px;
+  /* border-top: 1px solid #e5e7eb; */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.traningwhychoose-stat {
+  text-align: center;
+}
+
+.traningwhychoose-stat-number {
+ font-family: "WF Visual Sans";
+
+  font-size: 60px;
+  font-weight: 600;
+  color: #020617;
+  margin-bottom: 4px;
+}
+
+.traningwhychoose-stat-label {
+   font-family: "WF Visual Sans";
+font-weight: 400;
+font-size: 14px;
+  color: #7D7D7D;
+  /* letter-spacing: 0.5px; */
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 992px) {
+  .traningwhychoose-inner {
+    flex-direction: column;
+  }
+
+  .traningwhychoose-left {
+    flex: none;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .traningwhychoose-right {
+    align-items: flex-start;
+  }
+
+  .traningwhychoose-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .traningwhychoose {
+    padding: 40px 16px 45px;
+  }
+
+  .traningwhychoose-title {
+    font-size: 32px;
+  }
+.traningwhychoose-title-highlight {
+  font-size: 32px;
+}
+  .traningwhychoose-description {
+    font-size: 14px;
+  }
+
+  .traningwhychoose-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .traningwhychoose-stat {
+    text-align: center;
+  }
+}
+
+@media (max-width: 320px) {
+  /* Very small phones: single column */
+  .traningwhychoose-stats {
+    grid-template-columns: 1fr;
+  }
+  .traningwhychoose-inner{
+    gap: 40px;
+  }
+
+  .traningwhychoose-description{
+    margin:0 0 20px 0;
+  }
+}
+
+
+@media (min-width: 320px) and (max-width: 640px) {
+  /* Mobile sizes (S/M/L) => ensure 2 columns (2x2 layout) */
+  .traningwhychoose-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+}
+
+/* Target small phones specifically (typical mobiles 320px - 480px) */
+@media (min-width: 320px) and (max-width: 480px) {
+  .traningwhychoose-inner {
+    gap: 12px; /* small space between image and heading on small screens */
+  }
+
+  .traningwhychoose-title {
+    margin: 0 0 8px; /* tighten space under heading */
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .traningwhychoose-description {
+    margin: 8px 0 16px; /* reduce description vertical spacing */
+    max-width: 100%;
+  }
+
+  .traningwhychoose-left {
+    margin: 0 auto; /* keep image centered */
+    max-width: 100%;
+  }
+}

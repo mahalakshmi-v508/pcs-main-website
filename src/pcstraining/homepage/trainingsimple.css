@@ -1,0 +1,559 @@
+:root {
+  --playfair-fonts: "Playfair Display", serif;
+}
+.learning-heading {
+  text-align: center;
+}
+.training-heading-wrapper{
+    margin-top: -90px;
+  }
+.learning-heading .line1 {
+  display: block;
+  font-size: 40px;
+  font-weight: 500;
+  color: #000;
+  margin-bottom: 6px;
+}
+
+.learning-heading .line2 {
+  display: block;
+  font-size: 40px;
+  font-weight: 500;
+  color:#000;
+}
+
+.gradient-italic{
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+
+  background: linear-gradient(
+    90deg,
+    #03045E 0%,
+    #5a189a 50%,
+    #FF006E 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.divider-card-container{
+  /* margin: -100px; */
+  margin-top: -110px;
+  margin-bottom: -50px;
+}
+/* ================= SECTION ================= */
+.workprocess {
+  padding: 40px 20px 0px;
+  background: #ffffff;
+}
+
+
+/* ================= TOP SECTION ================= */
+.ourwork-explore-top-section {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.our-works-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.our-works-bg-image {
+  height: 40px;
+}
+
+.our-works-icon {
+  position: absolute;
+  left: 10px;
+}
+
+.ourwork-icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.our-works-text {
+  position: absolute;
+  left: 40px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ourwork-main-heading {
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.ourwork-main-heading span {
+  font-family: var(--playfair-fonts);
+  font-style: italic;
+}
+
+/* ================= CARDS AREA ================= */
+.workprocess-scroll-area {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.workprocess-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 260px;
+  height: 290px;
+  padding: 32px;
+  background: #FCFCFD;
+  border-radius: 18px;
+  /* box-shadow: 0 20px 40px rgba(0,0,0,0.06); */
+  opacity: 1;
+  transition: transform 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== INITIAL (CENTER STACK) ===== */
+.workprocess-card:nth-child(1){
+  transform: translateX(calc(-50% - 90px));
+  z-index: 1;
+}
+.workprocess-card:nth-child(2){
+  transform: translateX(calc(-50% - 30px));
+  z-index: 2;
+}
+.workprocess-card:nth-child(3){
+  transform: translateX(calc(-50% + 30px));
+  z-index: 3;
+}
+.workprocess-card:nth-child(4){
+  transform: translateX(calc(-50% + 90px));
+  z-index: 4;
+}
+
+/* ===== FLOWER OPEN (ALL SAME TIME) ===== */
+.cards-open .workprocess-card:nth-child(1){
+  transform: translateX(calc(-60% - 420px));
+}
+.cards-open .workprocess-card:nth-child(2){
+  transform: translateX(calc(-53% - 140px));
+}
+.cards-open .workprocess-card:nth-child(3){
+  transform: translateX(calc(-46% + 140px));
+}
+.cards-open .workprocess-card:nth-child(4){
+  transform: translateX(calc(-40% + 420px));
+}
+
+/* ================= CARD CONTENT ================= */
+.workprocess-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+}
+
+.workprocess-card-title{
+  font-family: "WF Visual Sans";
+  font-weight: 500;
+  font-size: 22px;
+  margin-bottom:12px;
+}
+
+.workprocess-card-description {
+  font-family: "WF Visual Sans";
+  font-weight: 400;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ================= MOBILE (up to 768px) ================= */
+@media (max-width: 767px) {
+  /* .workprocess {
+    padding: 40px 16px;
+  } */
+   .workprocess {
+  padding: 60px 20px 10px;
+  background: #ffffff;
+}
+.workprocess-section {
+    padding: 30px 16px;
+  }
+.ourwork-main-heading {
+    font-size: 28px;
+  }
+.our-works-bg-image {
+    height: 32px;
+  }
+
+  .ourwork-icon-svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .our-works-text {
+    font-size: 12px;
+    left: 32px;
+  }
+
+  /* Stack cards vertically on mobile */
+ 
+
+
+    .workprocess-scroll-area {
+        padding: 0px 16px 45px;
+    }
+  .workprocess-icon-wrapper {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 20px;
+  }
+
+  .workprocess-card-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .workprocess-card-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* ================= SMALL MOBILE (up to 480px) ================= */
+@media (max-width: 480px) {
+  .workprocess {
+    padding: 45px 0px 0px;
+  }
+.mobile-training-workprocess{
+      padding: 10px 0px 0px;
+
+}
+  .animated-text {
+    font-size: 24px;
+  }
+
+  .ourwork-main-heading {
+    font-size: 24px;
+  }
+
+.workprocess-card {
+   height: 230px;
+        width: 280px;
+        margin-top: -20px;
+
+}
+
+  .workprocess-card-title {
+      font-family: "WF Visual Sans";
+  font-weight: 500;
+    font-size: 20px;
+  }
+
+  .workprocess-card-description {
+    font-size: 13px;
+  }
+
+   .training-heading-wrapper{
+    margin-top: -40px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1024px) {
+
+  /* 🔥 STOP flower animation layout */
+  .workprocess-scroll-area {
+    overflow: visible;
+  }
+
+  .workprocess-cards-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* 🔥 CARD RESET (absolute → normal) */
+  .workprocess-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none !important;
+
+    width: 100%;
+    height: auto;
+    min-height: 210px;
+
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  /* 🔥 ICON SMALL */
+  .workprocess-icon-wrapper {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 10px;
+  }
+
+  .workprocess-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 🔥 TITLE SMALL */
+  .workprocess-card-title {
+    font-size: 15px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  /* 🔥 TEXT SMALL */
+  .workprocess-card-description {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  /* 🔥 DISABLE nth-child transforms */
+  .workprocess-card:nth-child(1),
+  .workprocess-card:nth-child(2),
+  .workprocess-card:nth-child(3),
+  .workprocess-card:nth-child(4) {
+    transform: none !important;
+  }
+}
+/* 🔧 FIX TITLE OVERLAP + CARD POSITION (1024px VIEW) */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* title keezha space */
+  .workprocess-section {
+    padding-bottom: 120px;   /* 🔥 title clear-aa theriyum */
+  }
+
+  /* cards section keezha move */
+  .divider-card-container {
+    margin-top: 0 !important;
+  }
+
+  .workprocess-scroll-area {
+    margin-top: 60px;        /* 🔥 cards konjam keezha */
+    height: 360px;           /* 🔥 overlap avoid */
+  }
+
+  /* card size reduce */
+  .workprocess-card {
+    width: 220px;            /* 🔥 width kammi */
+    height: 250px;           /* 🔥 height kammi */
+    padding: 20px;
+  }
+
+  /* title size reduce */
+  .workprocess-card-title {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  /* description size reduce */
+  .workprocess-card-description {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* icon size reduce */
+  .workprocess-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
+  }
+}
+
+/* ================= TAB VIEW – FORCE ONE SCREEN (2x2) ================= */
+@media (min-width: 768px) and (max-width: 991px) {
+
+  /* 🔥 WHOLE SECTION HEIGHT FIX */
+
+
+  /* 🔥 HEADING SECTION – NO SHAPE / GAP */
+  .workprocess-section {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+ 
+
+  /* 🔥 NEGATIVE MARGIN KILL */
+  .divider-card-container {
+    margin: 0 !important;
+  }
+
+  /* 🔥 CARD AREA HEIGHT CONTROL */
+  .workprocess-scroll-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: calc(100vh - 120px);   /* 🔥 heading ku apram mattum */
+  }
+
+  /* 🔥 GRID – STRICT 2x2 */
+  .workprocess-cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+
+    height: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* 🔥 CARD – IMAGE STYLE + FIXED */
+  .workprocess-card {
+    position: relative !important;
+    inset: 0 !important;
+    transform: none !important;
+
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+
+    border-radius: 14px;
+    background: #fcfcfd;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* ICON */
+  .workprocess-icon-wrapper {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 6px;
+  }
+
+  /* TITLE */
+  .workprocess-card-title {
+    font-size: 14px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  /* TEXT – HARD CUT */
+  .workprocess-card-description {
+    font-size: 12px;
+    line-height: 1.3;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 🔥 FLOWER / TRANSFORM 100% OFF */
+  .workprocess-card:nth-child(1),
+  .workprocess-card:nth-child(2),
+  .workprocess-card:nth-child(3),
+  .workprocess-card:nth-child(4) {
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+  }
+}
+
+
+/* 🔥 MOBILE ONLY – TITLE TOP SPACE REMOVE */
+@media (max-width: 767px) {
+  .mobile-tight {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .mobile-tight .animated-text2 {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* =================================
+   MOBILE – REMOVE SIDE PADDING FULL
+================================= */
+
+@media (max-width: 768px) {
+
+  .mobile-title-full {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mobile-title-full .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .mobile-title-full .animated-text2 {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mobile-title-full .word {
+    font-size: 32px !important;   /* 🔥 2 line ku push pannum */
+    line-height: 1.15 !important;
+  }
+
+}/* ===============================
+   TRAINING MOBILE HARD FIX
+================================ */
+
+@media (max-width: 768px) {
+
+  .mobile-container-full {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .mobile-container-full .animated-text2 {
+    max-width: 100% !important;
+    width: 100%;
+  }
+
+  .mobile-container-full .word {
+    font-size: 34px !important;   /* 🔥 3 lines ku force pannum */
+    line-height: 1.15 !important;
+  }
+
+}
+
+/* ==================================
+   TRAINING TITLE – MOBILE ONLY FIX
+   (Isolated – No Common CSS Affected)
+=================================== */
+
+@media (max-width: 768px) {
+
+  .training-title-mobile-fix {
+    margin-left: -16px;   /* container side gap cancel */
+    margin-right: -16px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .training-title-mobile-fix .training-mobile-lines {
+    max-width: 280px;   /* 🔥 3 line control */
+    margin: 0 auto;
+  }
+
+  .training-title-mobile-fix .word {
+    font-size: 30px !important;
+    line-height: 1.15;
+  }
+
+}
+
+

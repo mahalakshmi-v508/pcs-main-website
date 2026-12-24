@@ -1,0 +1,594 @@
+:root {
+  /* Colors */
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #D9D9D9;
+  --playfair-fonts: 'Playfair Display', serif;
+  
+  /* Font Sizes */
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+@font-face {
+  font-family: 'WF Visual Sans';
+  src: url('/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* During opening (menu-open but not reveal yet) hide menu + discuss button */
+.header.menu-open:not(.menu-reveal) .header-menu,
+.header.menu-open:not(.menu-reveal) .header-right .header-btn {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+/* After reveal starts */
+.header.menu-open.menu-reveal .header-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Keyframe for each item */
+@keyframes menuItemIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Animate each link one-by-one */
+.header.menu-open.menu-reveal .header-menu a {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: menuItemIn 0.35s ease forwards;
+}
+
+/* Stagger delays */
+.header.menu-open.menu-reveal .header-menu a:nth-child(1) { animation-delay: 0.05s; }
+.header.menu-open.menu-reveal .header-menu a:nth-child(2) { animation-delay: 0.12s; }
+.header.menu-open.menu-reveal .header-menu a:nth-child(3) { animation-delay: 0.19s; }
+.header.menu-open.menu-reveal .header-menu a:nth-child(4) { animation-delay: 0.26s; }
+.header.menu-open.menu-reveal .header-menu a:nth-child(5) { animation-delay: 0.33s; }
+
+/* Animate mobile menu button inside nav */
+.header.menu-open.menu-reveal .header-menu .header-btn {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: menuItemIn 0.35s ease forwards;
+  animation-delay: 0.40s;
+}
+
+/* Animate desktop "Let's Discuss" after links */
+.header.menu-open.menu-reveal .header-right .header-btn {
+  opacity: 0;
+  transform: translateY(11px);
+  animation: menuItemIn 0.35s ease forwards;
+  animation-delay: 0.42s;
+}
+
+/* HEADER WRAPPER - ALWAYS CENTER */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  top: 20px;
+  left: 0;
+  z-index: 9999;
+  padding: 0 15px ;
+  box-sizing: border-box;
+  will-change: transform, width; 
+  pointer-events: auto;
+}
+.header-container {
+  /* Transition-ah light-ah fast panna smoothness lag theriyathu */
+  transition: 
+    width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), 
+    background 0.3s ease, 
+    padding 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+/* MAIN CONTAINER */
+
+.header-container {
+  cursor: pointer;
+  width: 70%;
+  max-width: 1300px;
+  padding: 12px 30px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+  border: 1px solid #151416;
+
+  transform: scale(1);
+  transform-origin: center;
+transition: 
+    width 0.7s cubic-bezier(0.65, 0, 0.35, 1), 
+    background 0.5s ease, 
+  padding 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  
+  /* overflow: hidden;  */
+  white-space: nowrap;
+  
+}
+/* SCROLLED STATE - WHITE BACKGROUND */
+.header.scrolled .header-container {
+  gap: 10px;
+  background: white;
+  border: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* LOGO */
+.header-logo {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.header.no-animation .header-container {
+  transition: none !important;
+}
+
+/* NAVIGATION MENU */
+.header-menu {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  font-size: 14px;
+  font-family: 'WF Visual Sans', sans-serif;
+  transition: all 0.3s ease-in-out;
+}
+
+.header-menu a {
+  color: var(--main-text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.header-menu a:hover {
+  color: var(--button-primary);
+}
+
+/* BUTTON */
+.header-btn {
+  background: var(--button-primary);
+  color: white;
+  padding: 10px 32px;
+  border-radius: 40px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: 'WF Visual Sans', sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.header-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 17, 102, 0.3);
+}
+
+/* RIGHT SIDE WRAPPER */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+.menu-togglemobile-btn{
+  display: none;
+}
+/* MENU TOGGLE BUTTON */
+.menu-toggle-btn {
+  background: #101166;
+  color: white;
+  border: none;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'WF Visual Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.menu-toggleclose-btn {
+  display: none;
+  background: #101166;
+  color: white;
+  border: none;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'WF Visual Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+/* .menu-toggle-btn:hover {
+  background: #333;
+}
+.menu-toggleclose-btn:hover {
+  background: #333;
+} */
+/* SMALL/COMPACT MODE WHEN SCROLLED */
+.header.small .header-container {
+  width: 240px !important;  /* Width-ah kammi panniyachu */
+  min-width: 240px;
+  padding: 8px 15px;
+  justify-content: space-between;
+  background: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease-in-out;
+}
+.header.scrolled:not(.small) .header-container {
+  width: 70%;
+  max-width: 1300px;
+  transition: all 0.4s ease-in-out;
+}
+.header.small .header-menu {
+  display: none;
+}
+
+.header.small .header-btn {
+  display: none;
+}
+
+/* FORCE SHOW MENU */
+.show-menu {
+  display: flex !important;
+}
+
+@media screen and (max-width: 1024px) {
+  .header {
+    top: 15px;
+    padding: 0 12px;
+  }
+
+  .header-container {
+    width: 90%;
+     max-width: 600px;
+    padding: 10px 20px;
+    border-radius: 40px;
+    margin: 0 auto;
+  }
+
+  .header-logo img {
+    height: 36px;
+  }
+
+  .header-menu {
+    gap: 25px;
+    font-size: 13px;
+  }
+
+  .header-btn {
+    padding: 8px 24px;
+    font-size: 14px;
+  }
+}
+
+/* SMALL TABLETS & LARGE PHONES (max-width: 768px) */
+@media screen and (max-width: 768px) {
+
+  .menu-togglemobile-btn{
+
+  display: block;
+    background: black;
+  color: white;
+  border: none;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'WF Visual Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+  .header {
+    top: 10px;
+    padding: 0 10px;
+  }
+
+  .header-container {
+    padding: 8px 16px;
+    border-radius: 35px;
+  }
+
+  .header-logo img {
+    height: 32px;
+  }
+
+  /* Hide full menu on mobile, show menu button */
+  .header-menu {
+    display: none;
+  }
+
+  .header-btn {
+    display: none;
+  }
+
+  .menu-toggleclose-btn {
+  display: block;
+  background: #101166;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  font-size: 11px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'WF Visual Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+  /* Always show menu toggle on mobile */
+  .menu-toggle-btn {
+    display: none;
+    padding: 7px 16px;
+    font-size: 13px;
+  }
+
+
+  /* When menu is open on mobile */
+  .header.scrolled .show-menu,
+  .show-menu {
+    position: fixed;
+    top: 70px;
+    left: 10px;
+    right: 10px;
+    flex-direction: column;
+    gap: 0;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 99;
+  }
+
+  .show-menu a {
+    padding: 12px 0;
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 15px;
+  }
+
+  .show-menu a:last-child {
+    border-bottom: none;
+  }
+
+  /* Show button in mobile menu */
+  .show-menu ~ .header-right .header-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+ 
+  }
+
+ @media screen and (max-width: 768px) {
+  .header.scrolled .header-container,
+  .header.small .header-container {
+    width: 65% !important;
+    max-width: 300px !important;
+  border: 1px solid white;
+
+  }
+}
+
+
+/* MOBILE PHONES (max-width: 480px) */
+@media screen and (max-width: 480px) {
+  .header {
+    top: 8px;
+    padding: 0 8px;
+  }
+
+ .header-container {
+    width: 65% !important;
+    max-width: 300px !important;
+    margin: 0 auto;
+  }
+
+  .header-logo img {
+    height: 28px;
+  }
+
+  .menu-toggle-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .header-btn {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+
+  /* Mobile menu adjustments */
+  .show-menu {
+    top: 60px;
+    left: 8px;
+    right: 8px;
+    padding: 15px;
+  }
+
+  .show-menu a {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+}
+
+/* VERY SMALL PHONES (max-width: 360px) */
+@media screen and (max-width: 360px) {
+  .header {
+    top: 5px;
+    padding: 0 5px;
+  }
+
+  .header-container {
+    padding: 6px 10px;
+    border-radius: 25px;
+  }
+
+  .header-logo img {
+    height: 24px;
+  }
+
+  .menu-toggle-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .header-btn {
+    padding: 7px 16px;
+    font-size: 12px;
+  }
+
+  .show-menu {
+    top: 50px;
+    padding: 12px;
+  }
+
+  .show-menu a {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+}
+
+/* LANDSCAPE MODE FOR MOBILE DEVICES */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .header {
+    top: 5px;
+  }
+
+  .header-container {
+    padding: 6px 12px;
+  }
+
+  .header-logo img {
+    height: 24px;
+  }
+
+  .menu-toggle-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .show-menu {
+    top: 45px;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+}
+
+/* DESKTOP LARGE (min-width: 1440px) */
+@media screen and (min-width: 1440px) {
+  .header-container {
+    width: 70%;
+  }
+
+  .header-logo img {
+    height: 48px;
+  }
+
+  .header-menu {
+    gap: 40px;
+    font-size: 15px;
+  }
+
+  .header-btn {
+    padding: 12px 36px;
+    font-size: 16px;
+  }
+}
+
+
+
+/* =============================================
+   FIX: Let's Discuss button smooth expansion
+   ============================================= */
+
+/* Default state - button hidden (when scrolled, not open) */
+.header-right .header-btn {
+  max-width: 0;
+  opacity: 0;
+  padding-left: 0;
+  padding-right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-width 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.35s ease 0.2s,
+    padding 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Visible state - not scrolled OR menu open */
+.header:not(.scrolled) .header-right .header-btn,
+.header.menu-open .header-right .header-btn {
+  max-width: 220px;        /* enough room for the button text */
+  opacity: 1;
+  padding-left: 32px;
+  padding-right: 32px;
+  pointer-events: auto;
+  transition:
+    max-width 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.3s ease 0.15s,
+    padding 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Override the existing stagger-reveal rule so it also uses max-width */
+.header.menu-open.menu-reveal .header-right .header-btn {
+  max-width: 220px;
+  opacity: 0;              /* animation will take over */
+  padding-left: 32px;
+  padding-right: 32px;
+  pointer-events: auto;
+  animation: menuItemIn 0.35s ease forwards;
+  animation-delay: 0.42s;
+}
+
+/* Container — make sure right side doesn't clip the button mid-flight */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+  overflow: hidden;        /* ← clips the button while it slides in */
+}
+
+/* Keep container transition in sync */
+.header-container {
+  transition:
+    width 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    background 0.5s ease,
+    padding 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}

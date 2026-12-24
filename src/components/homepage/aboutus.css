@@ -1,0 +1,564 @@
+:root {
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #D9D9D9;
+  --playfair-fonts: "Playfair Display", serif;
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+/* Custom font */
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*  TOP CENTER */
+.top-center1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.commontag {
+  font-family: "WF Visual Sans" !important;
+  border: 1px solid #a19999;
+  /* background: #D9D9D9; */
+  border-radius: 30px;
+  padding: 4px 16px 4px 12px;
+  font-size: 14px;
+  color: #03045E;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+
+.boxicon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+
+.animated-text2 {
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  line-height: 1.4;
+}
+
+/* WORDS GREY BEFORE FILL */
+.animated-text2 .word {
+  font-family: "WF Visual Sans" !important;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.3;
+  /* color: #000; */
+  margin-bottom: 30px;
+  color: #bbbbbb;
+  transition: color 0.1s ease-in-out;
+}
+
+/* WORD COLOR FILLED */
+.animated-text2 .word.filled {
+  color: #000;
+}
+
+.animated-text2 .gradient-word {
+  color: #bbbbbb !important;
+  font-family: var(--playfair-fonts) !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+
+/* Default gradient words: white + Playfair */
+.gradient-word {
+  color: #bbbbbb !important;
+  font-family: var(--playfair-fonts) !important;
+  font-style: italic;
+}
+
+/* When filled → gradient + Playfair */
+.gradient-word.filled {
+  background: linear-gradient(100deg, #03045E, #FF006E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+
+  font-family: var(--playfair-fonts) !important;
+  font-style: italic;
+}
+
+
+/* Text grey initially */
+.text-block {
+  filter: grayscale(100%);
+  opacity: 0.2;
+  transition: all 1.5s ease-in-out;
+}
+
+/* When visible */
+.text-block.text-animate {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+
+
+.about-section {
+
+  font-family: "WF Visual Sans" !important;
+  background-color: white;
+  /* background: linear-gradient(to bottom, #03045E80, #FFFFFF00); */
+  min-height: 100vh;
+  padding: 60px 0px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+}
+
+
+.main-heading {
+  font-family: "WF Visual Sans" !important;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #000;
+  margin-bottom: 30px;
+}
+
+.gradient-text1 {
+
+  color: #03045E;
+  font-family: var(--playfair-fonts);
+  -webkit-background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  background-clip: text;
+  /* font-style: italic; */
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #03045E, #FF006E);
+  font-family: var(--playfair-fonts);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+}
+
+.subtext {
+  font-family: "WF Visual Sans" !important;
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 60px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.stats-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex: 1;
+  min-width: 150px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 72px;
+  font-weight: 400;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  margin-top: -35px;
+}
+
+.cta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.link {
+  color: #101166;
+  text-decoration: underline;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cta-button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(90deg, #e0e0e0 0%, #f5f5f5 100%);
+  border: none;
+  padding: 16px 30px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button svg {
+  background: #03045E;
+  border-radius: 50%;
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  stroke: white;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+padding:80px;
+}
+  .main-heading {
+    font-size: 22px;
+  }
+.commontag {
+  font-family: "WF Visual Sans" !important;
+  border: 1px solid #a19999;
+  /* background: #D9D9D9; */
+  border-radius: 30px;
+  padding: 2px 8px 2px 8px;
+  font-size: 13px;
+  color: #03045E;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+.boxicon{
+  width: 13px;
+}
+  .animated-text2 .word {
+    font-size: 22px;
+  }
+
+  .stat-number {
+    font-size: 48px;
+  }
+
+  .stats-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 478px) {
+  .about-section {
+/* padding:40px 20px; */
+padding: 42px 0px 8px;
+min-height: 0px;
+}
+
+.top-center1{
+  margin-bottom: 20px;
+}
+.commontag {
+  font-family: "WF Visual Sans" !important;
+  border: 1px solid #a19999;
+  /* background: #D9D9D9; */
+  border-radius: 30px;
+  padding: 2px 8px 2px 8px;
+  font-size: 13px;
+  color: #03045E;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+.boxicon{
+  width: 13px;
+}
+  .main-heading {
+    font-size: 22px;
+  }
+
+  .animated-text2 .word {
+    font-size: 20px;
+  }
+
+  .stat-number {
+    font-size: 32px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    margin-top: -12px;
+  }
+
+  .stats-container {
+    flex-direction: row;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .stat-item {
+    flex: 0 0 auto;
+    min-width: unset;
+  }
+
+  .cta-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    flex: 0 1 auto;
+    margin-top: 5px;
+  }
+
+  .link {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+/* 
+  .btn-primaryhome {
+    font-size: 0.8rem;
+    padding: 5px 12px 5px 5px;
+    margin-top: 9px;
+  }
+
+  .icon-circle {
+    width: 24px;
+    height: 24px;
+  } */
+  
+}
+/* MOBILE: short & neat text */
+@media (max-width: 425px) {
+  .animated-text2 {
+    max-width: 280px;   /* 🔥 controls line count */
+    margin: 0 auto 16px;
+    text-align: center;
+  }
+
+  .animated-text2 .word {
+    line-height: 1.2;  /* 🔥 tight spacing */
+    font-weight: 600;
+    /* font-size: 24px; */
+  }
+
+  .stat-number {
+    font-size: 28px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    margin-top: -25px;
+  }
+
+  .stats-container {
+    gap: 6px;
+  }
+
+  .cta-section {
+    gap: 6px;
+  }
+
+  .link {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* .btn-primaryhome {
+    font-size: 0.7rem;
+    padding: 4px 10px 4px 4px;
+  }
+
+  .icon-circle {
+    width: 20px;
+    height: 20px;
+  }
+
+  .icon-circle img {
+    width: 10px;
+    height: 10px;
+  } */
+}
+
+
+/* 🔥 Mobile Only */
+@media (max-width: 425px) {
+  .btn-primaryhome.mobile-btn {
+    font-size: 12px;        /* font size kammi */
+    padding: 8px 14px;      /* button size kammi */
+    gap: 8px;               /* icon spacing kammi */
+  }
+
+  .btn-primaryhome.mobile-btn .icon-circle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .btn-primaryhome.mobile-btn .icon-circle img {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-width: 375px) {
+
+  .btn-primaryhome.mobile-btn {
+    font-size: 10px;        /* innum kammi */
+    padding: 6px 10px;      /* height + width kammi */
+    gap: 6px;
+    border-radius: 40px;
+  }
+
+  .btn-primaryhome.mobile-btn .icon-circle {
+    width: 22px;
+    height: 22px;
+  }
+
+  .btn-primaryhome.mobile-btn .icon-circle img {
+    width: 10px;
+    height: 10px;
+  }
+
+}
+
+/* ===============================
+   SERVICES PAGE – MOBILE HEADING
+================================ */
+
+@media (max-width: 768px) {
+
+  .service-mobile-heading {
+    margin: 0 0px 10px 0px;
+    text-align: center;
+  }
+
+  .service-mobile-heading .word {
+    font-size: 30px !important;   /* 🔥 font size 30 */
+    line-height: 1.2 !important;
+    display: inline;
+  }
+
+}
+
+
+
+
+/* ===================================
+   OUR WORK PAGE – FORCE 4 LINES
+=================================== */
+
+@media (max-width: 768px) {
+
+  .ourwork-section .container {
+    padding: 0 18px !important;
+    text-align: left !important;
+  }
+
+  .ourwork-mobile-heading {
+    max-width: 285px;   /* 🔥 4 line control */
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ourwork-mobile-heading .word {
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    /* font-weight: 500 !important; */
+  }
+
+}
+
+
+
+
+/* ==============================
+   WORK PROCESS – MOBILE TITLE
+============================== */
+
+@media (max-width: 768px) {
+
+  .workprocess-mobile-heading .word {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+
+}
+
+/* ==============================
+   BENEFITS PAGE – MOBILE HEADING
+============================== */
+
+@media (max-width: 768px) {
+
+  .benefits-heading-25 .word {
+    font-size: 25px !important;
+    line-height: 1.2 !important;
+  }
+
+}
+
+/* ==============================
+   TRAINING PAGE – MOBILE 3 LINE TITLE
+============================== */
+
+@media (max-width: 768px) {
+
+  .training-mobile-lines {
+    max-width: 260px !important;
+    margin: 0 auto !important;
+    text-align: center;
+  }
+
+  .training-mobile-lines .word {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+  }
+
+}
+
+
+
+/* @media (min-width: 1400px) {
+  .about-section {
+    min-height: auto;
+    padding: 80px 0 60px;
+    align-items: flex-start;
+  }
+} */

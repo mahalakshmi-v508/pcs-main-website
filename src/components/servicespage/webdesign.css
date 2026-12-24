@@ -1,0 +1,1311 @@
+/* ==================== GLOBAL TOKENS ==================== */
+:root {
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #d9d9d9;
+  --playfair-fonts: "Playfair Display", serif;
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.workprocess-card-description {
+  font-family: "WF Visual Sans";
+  font-size: 14px;
+  /* optional */
+  font-weight: 400;
+  color: #555;
+}
+
+.purpose-container {
+  padding: 50px 10px 5px;
+  background: radial-gradient(circle at center,
+      #ff006e33 0%,
+      #ff006e33 12%,
+      #02468126 45%,
+      #03045e1a 100%);
+}
+
+.webdesign-p {
+  font-family: "WF Visual Sans";
+  font-weight: 550;
+  font-size: 48px;
+  line-height: 60px;
+  letter-spacing: 1%;
+  text-align: center;
+}
+
+.highlight-result {
+  /* color: #00008B;
+ font-family: Playfair Display;
+font-weight: 500;
+font-style: Italic;
+font-size: 48px;
+leading-trim: NONE;
+line-height: 60px;
+letter-spacing: 1%;
+text-align: center; */
+
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(90deg, #03045E 100%, #FF006E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================== BASE STYLES (SERVICE BANNER) ================== */
+* {
+  box-sizing: border-box;
+}
+
+.sw-container {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  color: #000;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ================== HERO WRAP ================== */
+.sw-hero-wrap {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* ================== HERO / HEADER BG ================== */
+.sw-header {
+  margin: 0 auto;
+  text-align: center;
+  padding: 80px 20px 200px;
+  background-image: url("../assets/Maskgroup.png");
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+}
+
+.sw-small-title {
+  font-family: "WF Visual Sans";
+  padding-top: 50px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #555;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.sw-main-title {
+  font-family: "WF Visual Sans";
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0 10px;
+}
+
+/* ================== HERO MOCKUP (STICKY BANNER) ================== */
+.sw-banner-wrapper {
+  position: relative;
+  bottom: 0;
+  margin-top: -150px;
+}
+
+/* GLOBAL FIX */
+.sw-banner-wrapper {
+  position: relative;
+  margin-top: -140px;
+  height: auto !important;
+  /* 🔥 THIS FIXES ALL VIEWS */
+}
+
+.sw-header {
+  padding-bottom: clamp(260px, 35vw, 420px);
+  /* 🔥 KEY FIX */
+}
+
+
+.sw-banner-img {
+  width: 100%;
+  height: auto;
+  max-width: 960px;
+  border-radius: 22px;
+  opacity: 0;
+  transform: scale(0.1) translateY(80px);
+  transform-origin: center top;
+  transition: transform 0.15s linear, opacity 0.15s linear;
+
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+
+
+/* ================== DESCRIPTION ================== */
+.sw-description {
+  font-family: "WF Visual Sans";
+  max-width: 645px;
+  font-weight: 600;
+  text-align: left;
+  color: #7d7d7d;
+  line-height: 1.6;
+  padding: 0 20px;
+  font-size: 16px;
+
+  position: relative;
+  margin-top: clamp(40px, 12vw, 0px);
+  text-align: center;
+  /* 🔥 CENTER */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+.sw-type-word {
+  font-family: "WF Visual Sans";
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: sw-word-in 0.35s forwards;
+}
+
+@keyframes sw-word-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================== WHAT WE OFFER ================== */
+.sw-offer-section {
+  font-family: "WF Visual Sans";
+  max-width: 1150px;
+  margin: 50px auto;
+  /* padding: 0 20px; */
+  display: flex;
+  gap: 120px;
+  align-items: center;
+  flex-wrap: wrap;
+
+}
+
+
+
+.sw-offer-img-box {
+  flex: 1 1 300px;
+}
+
+.sw-offer-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.sw-offer-content {
+  font-family: "WF Visual Sans";
+  flex: 1 1 320px;
+  text-align: left;
+}
+
+.sw-offer-title {
+  font-family: "WF Visual Sans";
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.sw-offer-list {
+  font-family: "WF Visual Sans";
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #7d7d7d;
+}
+
+.sw-offer-list li {
+  font-family: "WF Visual Sans";
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #7d7d7d;
+  line-height: 1.5;
+  position: relative;
+  padding-left: 18px;
+}
+
+
+.sw-offer-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  /* 🔥 vertical align */
+  width: 6px;
+  height: 6px;
+  background-color: #ff006e;
+  /* 🔥 pink dot */
+  border-radius: 50%;
+}
+
+
+
+
+
+/* ===== CI/CD CUSTOM LAYOUT ===== */
+.sw-cicd-section {
+  max-width: 1150px;
+  margin: 60px auto;
+  padding: 0px 20px;
+
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* CONTENT */
+.sw-cide-title {
+  font-family: "WF Visual Sans";
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.sw-cicd-text {
+  font-family: "WF Visual Sans";
+  font-size: 16px;
+  /* line-height: 1.6; */
+  color: #7d7d7d;
+  font-weight: 600;
+}
+
+/* IMAGE GRID */
+.sw-cicd-images img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* 🔥 BIG & RESPONSIVE */
+  object-fit: contain;
+  /* 🔥 full card fill */
+  object-position: center;
+
+  border-radius: 14px;
+  display: block;
+}
+
+
+
+.sw-cicd-section {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+
+/* 🔥 FINAL MOBILE SPACE FIX ABOVE CI/CD IMAGE */
+@media (max-width: 480px) {
+
+  /* reduce gap from previous section */
+  .sw-offer-section {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* remove CI/CD top spacing */
+  .sw-cicd-section {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* safety: image wrapper spacing */
+  .sw-cicd-images {
+    margin-top: 0 !important;
+  }
+
+  /* remove section gap */
+  .sw-cicd-section {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* pull image upward */
+  .sw-cicd-images {
+    margin-top: -20px;
+    /* 🔥 THIS IS THE KEY */
+  }
+
+  /* fix image sizing conflict */
+  .sw-cicd-images img {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    display: block;
+    margin-top: -90px;
+  }
+
+  .sw-offer-content {
+    font-family: "WF Visual Sans";
+    text-align: left;
+  }
+}
+
+/* Mobile-only tighter spacing for the offer section.
+   Added as a new helper class so existing classes remain unchanged. */
+@media (max-width: 480px) {
+  .sw-offer-section.sw-mobile-tight {
+    margin: 24px auto !important;
+    gap: 18px !important;
+  }
+
+  .sw-offer-section.sw-mobile-tight .sw-offer-img-box {
+    flex-basis: 100% !important;
+    margin-top: 0 !important;
+  }
+
+  .sw-offer-section.sw-mobile-tight .sw-offer-content {
+    flex-basis: 100% !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .sw-offer-section.sw-mobile-tight .sw-offer-img {
+    margin-top: 0 !important;
+  }
+}
+
+/* ✅ CI/CD MOBILE ORDER FIX */
+@media (max-width: 768px) {
+  .sw-cicd-section {
+    display: flex;
+    /* 🔥 grid → flex */
+    flex-direction: column;
+
+  }
+
+  /* 🔥 REMOVE SPACE ABOVE CI/CD IMAGE (MOBILE ONLY) */
+  @media (max-width: 768px) {
+    .sw-cicd-section {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+  }
+
+  .sw-cicd-images {
+    order: 1;
+    /* 👈 IMAGE FIRST */
+  }
+
+  .sw-cide-content {
+    order: 2;
+    /* 👈 CONTENT NEXT */
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .sw-cicd-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 20px auto;
+  }
+
+  .sw-cicd-images {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sw-banner {
+    top: 70px;
+    /* slightly less sticky pull */
+  }
+
+}
+
+
+@media (max-width: 480px) {
+  .sw-cicd-images {
+    grid-template-columns: 1fr;
+    /* mobile-la one image per row */
+  }
+
+  .sw-cicd-images img {
+    height: 160px;
+  }
+}
+
+
+/* ================== RESULT SECTION ================== */
+.sw-result {
+  font-family: "WF Visual Sans";
+  max-width: 1150px;
+  margin: 140px auto 0;
+  padding: 0 20px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: center;
+  font-weight: 500;
+}
+
+.sw-result-title,
+.sw-result-text {
+  font-family: "WF Visual Sans";
+  grid-column: 1 / 2;
+  text-align: left;
+}
+
+.sw-result-title {
+  font-family: "WF Visual Sans";
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.sw-result-text {
+  font-family: "WF Visual Sans";
+  margin-top: 10px;
+  max-width: 700px;
+  color: #000000;
+  line-height: 1.6;
+  padding: 0;
+  list-style: none;
+}
+
+.sw-result-text p {
+  font-family: "WF Visual Sans";
+  margin-top: 10px;
+  max-width: 700px;
+  color: #000000;
+  line-height: 1.6;
+  padding: 0;
+  text-align: justify;
+  /* list-style: none; இதை <p> tag-க்கு பயன்படுத்த வேண்டாம் */
+}
+
+.sw-result-text li {
+  font-family: "WF Visual Sans";
+  font-weight: 500;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #000000;
+}
+
+.sw-result-img-box {
+  grid-column: 2 / 3;
+}
+
+.sw-result-img {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================== SCROLL ANIMATIONS ================== */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-animate="fade-right"] {
+  transform: translateX(-50px);
+}
+
+[data-animate="fade-left"] {
+  transform: translateX(50px);
+}
+
+[data-animate="zoom-in"] {
+  transform: scale(0.85);
+}
+
+[data-animate="zoom-in"].is-visible {
+  transform: scale(1);
+}
+
+[data-animate] {
+  transition-delay: var(--delay, 0s);
+}
+
+/* ===== CI/CD FLOW DESIGN (IMAGE 1 STYLE) ===== */
+
+.cicd-flow-section {
+  text-align: center;
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.cicd-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.cicd-desc {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  color: #555;
+  line-height: 1.6;
+}
+
+.cicd-flow-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cicd-flow-image img {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.cicd-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom animation to make the arrows look active */
+@keyframes loopRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .cicd-title {
+    font-size: 24px;
+  }
+
+  .cicd-desc {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .cicd-flow-image img {
+    max-width: 100%;
+  }
+}
+
+/* ================== RESPONSIVE BREAKPOINTS (SERVICE) ================== */
+
+/* LARGE DESKTOPS (1440px+) */
+@media (min-width: 1440px) {
+  .sw-header {
+    padding: 100px 40px 220px;
+  }
+
+  .sw-main-title {
+    font-size: 42px;
+  }
+
+  .sw-banner-wrapper {
+    height: 35vh;
+  }
+
+  .sw-description {
+    font-size: 16px;
+    max-width: 700px;
+  }
+
+  /* .sw-description {
+  font-family: "WF Visual Sans";
+  max-width: 645px;
+  font-weight: 300;
+  margin: 60px auto 0;
+  text-align: left;
+  color: #7d7d7d;
+  line-height: 1.6;
+  padding: 0 20px;
+  font-size: 16px;
+} */
+
+
+  .sw-offer-section {
+    margin: 160px auto 20;
+    gap: 140px;
+  }
+
+  .sw-result {
+    margin: 160px auto 0;
+    gap: 80px;
+  }
+}
+
+/* DESKTOP (1200px - 1439px) */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .sw-header {
+    padding: 90px 30px 210px;
+  }
+
+  .sw-main-title {
+    font-size: 38px;
+  }
+
+  .sw-offer-section {
+    gap: 100px;
+  }
+}
+
+/* LAPTOP (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sw-header {
+    padding: 80px 25px 190px;
+  }
+
+  .sw-main-title {
+    font-size: 32px;
+  }
+
+  .sw-banner-wrapper {
+    height: 35vh;
+    margin-top: -140px;
+  }
+
+  .sw-banner {
+    top: 85px;
+  }
+
+  .sw-offer-section {
+    gap: 80px;
+    margin: 120px auto 80px;
+  }
+
+  .sw-result {
+    margin: 120px auto 0;
+    gap: 50px;
+  }
+}
+
+/* TABLETS (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .sw-header {
+    padding: 70px 20px 170px;
+  }
+
+  .sw-main-title {
+    font-size: 30px;
+  }
+
+  .sw-banner-wrapper {
+    height: 40vh;
+    margin-top: -130px;
+  }
+
+  .sw-banner {
+    top: 75px;
+  }
+
+  .sw-banner-img {
+    max-width: 700px;
+  }
+
+  .sw-description {
+    font-size: 15px;
+    margin-top: 50px;
+  }
+
+  .sw-offer-section {
+    margin: 100px auto 80px;
+    gap: 60px;
+  }
+
+  .sw-offer-title,
+  .sw-result-title {
+    font-size: 24px;
+  }
+
+  .sw-result {
+    grid-template-columns: 1fr;
+    margin: 100px auto 0;
+    gap: 40px;
+  }
+
+  .sw-result-title,
+  .sw-result-text,
+  .sw-result-img-box {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .sw-result-text {
+    max-width: 100%;
+  }
+}
+
+/* MOBILE LANDSCAPE / SMALL TABLETS (640px - 767px) */
+@media (min-width: 640px) and (max-width: 767px) {
+  .sw-header {
+    padding: 60px 18px 150px;
+  }
+
+  .sw-main-title {
+    font-size: 28px;
+  }
+
+  .sw-banner-wrapper {
+    height: 95vh;
+    margin-top: -120px;
+  }
+
+  .sw-banner {
+    top: 70px;
+    padding: 0 15px;
+  }
+
+  .sw-banner-img {
+    max-width: 600px;
+    border-radius: 18px;
+  }
+
+  .sw-description {
+    font-size: 15px;
+    margin-top: 40px;
+    padding: 0 18px;
+  }
+
+  .sw-offer-section {
+    flex-direction: column;
+    margin: 80px auto 0;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .sw-offer-content {
+    text-align: center;
+  }
+
+  .sw-offer-title,
+  .sw-result-title {
+    font-size: 22px;
+  }
+
+  .sw-offer-list li {
+    font-size: 15px;
+  }
+
+  .sw-result {
+    grid-template-columns: 1fr;
+    margin: 80px auto 0;
+    gap: 30px;
+  }
+
+  .sw-result-title,
+  .sw-result-text,
+  .sw-result-img-box {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .sw-result-text li {
+    font-size: 15px;
+  }
+}
+
+/* MOBILE PORTRAIT (480px - 639px) */
+@media (min-width: 480px) and (max-width: 639px) {
+  .sw-header {
+    padding: 50px 16px 130px;
+  }
+
+  .sw-small-title {
+    font-size: 12px;
+  }
+
+  .sw-main-title {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  .sw-banner-wrapper {
+    height: 85vh;
+    margin-top: -110px;
+  }
+
+  .sw-banner {
+    top: 60px;
+    padding: 0 15px;
+  }
+
+  .sw-banner-img {
+    max-width: 500px;
+    border-radius: 16px;
+  }
+
+  .sw-description {
+    font-size: 14px;
+    margin-top: 35px;
+    padding: 0 16px;
+    line-height: 1.7;
+  }
+
+  .sw-offer-section {
+    flex-direction: column;
+    margin: 70px auto 0;
+    gap: 35px;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .sw-offer-content {
+    text-align: center;
+  }
+
+  .sw-offer-title,
+  .sw-result-title {
+    font-size: 20px;
+  }
+
+  .purpose-container {
+    padding: 0px 0px 70px;
+  }
+
+  .sw-offer-list li,
+  .sw-result-text li {
+    font-size: 14px;
+  }
+
+  .sw-result {
+    grid-template-columns: 1fr;
+    margin: 70px auto 0;
+    gap: 25px;
+  }
+
+  .sw-result-title,
+  .sw-result-text,
+  .sw-result-img-box {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .sw-result-img {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 425px) {
+
+  /* SCROLL / DATA ANIMATIONS */
+  [data-animate],
+  [data-animate="fade-right"],
+  [data-animate="fade-left"],
+  [data-animate="zoom-in"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+
+  }
+
+  /* WORD / TEXT ANIMATIONS */
+  .sw-type-word {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  /* BANNER IMAGE ANIMATION */
+  .sw-banner-img {
+    display: none;
+  }
+
+
+  /* GLOBAL SAFETY (just in case) */
+  * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+ 
+  /* HEADER */
+  .sw-header {
+    padding: clamp(40px, 8vw, 70px) 14px clamp(0px, 18vw, 40px);
+  }
+
+  .sw-small-title {
+    /* font-size: clamp(10px, 2.5vw, 12px); */
+    font-size: 12px;
+  }
+
+  .sw-main-title {
+    /* font-size: clamp(20px, 5.5vw, 24px); */
+    /* line-height: 1.4; */
+    font-size: 30px;
+  }
+
+  /* BANNER */
+  .sw-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+
+  .sw-banner-wrapper {
+    height: auto;
+    margin-top: -60px;
+  }
+
+  .sw-banner-img {
+    max-width: 100%;
+    border-radius: 14px;
+    transform: scale(1);
+    opacity: 1;
+    margin-top: 50px;
+  }
+
+
+
+  .sw-description {
+    font-size: clamp(13px, 3.5vw, 15px);
+    padding: 0 14 20px;
+    margin-top: 28px;
+    line-height: 1.7;
+    margin-top: 120px;
+  }
+
+  /* OFFER SECTION */
+  .sw-offer-section {
+    flex-direction: column;
+    gap: clamp(24px, 6vw, 40px);
+    margin-top: clamp(40px, 10vw, 70px);
+    padding: 0 14px;
+    text-align: center;
+  }
+
+  .sw-offer-title {
+    /* font-size: clamp(18px, 5vw, 22px); */
+    font-size: 30px;
+  }
+
+  .sw-offer-list li {
+    font-size: clamp(13px, 3.5vw, 15px);
+  }
+
+  /* RESULT SECTION */
+  .sw-result {
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 6vw, 35px);
+    margin-top: clamp(40px, 10vw, 70px);
+    padding: 0 28px;
+    text-align: center;
+
+  }
+
+  .sw-result-title {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+
+  .sw-result-text {
+    font-size: clamp(13px, 3.5vw, 15px);
+  }
+
+  .sw-result-img {
+    max-height: clamp(220px, 60vw, 320px);
+    margin-top: 20px;
+  }
+
+  .webdesign-p {
+    font-family: "WF Visual Sans";
+    font-weight: 550;
+    font-size: 30px;
+    margin-top: -20px;
+  }
+
+  .highlight-result {
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(90deg, #03045E 100%, #FF006E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+
+@media (max-width: 425px) {
+
+  .sw-result {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    margin-top: -80px;
+  }
+
+  .sw-result-title,
+  .sw-result-text {
+    order: 1;
+  }
+
+  .sw-result-img-box {
+    order: 2;
+    /* 👈 image keezha */
+  }
+
+  .sw-result-img {
+    max-width: 100%;
+    max-height: 300px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* ================= MOBILE (320px–425px) NO ANIMATION ================= */
+
+
+
+
+/* TABLET & SMALL LAPTOP SAFETY */
+
+
+@media (max-width: 991px) {
+  .sw-banner-wrapper {
+    margin-top: -100px;
+  }
+
+
+  .sw-banner-img {
+    max-width: 80%;
+    border-radius: 14px;
+    transform: scale(1);
+    opacity: 1;
+    margin-top: 50px;
+  }
+}
+
+
+@media (min-width: 1400px) {
+  .sw-banner-wrapper {
+    margin-top: -170px;
+  }
+
+}
+
+
+.result-box {
+  padding-bottom: 80px;
+}
+
+
+@media (max-width: 480px) {
+  .sw-offer-section {
+    margin: 16px auto !important;
+    gap: 20px;
+  }
+}
+
+.workprocess-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* default: 4 per row on desktop */
+  gap: 30px;
+}
+
+/* Tablet view: 2 cards per row */
+@media (min-width: 768px) and (max-width: 991px) {
+  .workprocess-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workprocess-card-title {
+    font-family: "WF Visual Sans";
+    font-weight: 500;
+    font-size: 18px;
+  }
+}
+
+/* Mobile view: 1 card per row */
+@media (max-width: 767px) {
+  .workprocess-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (min-width: 992px) and (max-width: 1024px) {
+   /* 🔥 STOP flower animation layout */
+  .workprocess-scroll-area {
+    overflow: visible;
+  }
+
+  .workprocess-cards-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* 🔥 CARD RESET (absolute → normal) */
+  .workprocess-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none !important;
+
+    width: 100%;
+    height: auto;
+    min-height: 210px;
+
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  /* 🔥 ICON SMALL */
+  .workprocess-icon-wrapper {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 10px;
+  }
+
+  .workprocess-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 🔥 TITLE SMALL */
+  .workprocess-card-title {
+    font-size: 15px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  /* 🔥 TEXT SMALL */
+  .workprocess-card-description {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  /* 🔥 DISABLE nth-child transforms */
+  .workprocess-card:nth-child(1),
+  .workprocess-card:nth-child(2),
+  .workprocess-card:nth-child(3),
+  .workprocess-card:nth-child(4) {
+    transform: none !important;
+  }
+}
+
+/* 🔧 FIX TITLE OVERLAP + CARD POSITION (1024px VIEW) */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* title keezha space */
+  .workprocess-section {
+    padding-bottom: 120px;
+    /* 🔥 title clear-aa theriyum */
+  }
+
+  /* cards section keezha move */
+  .divider-card-container {
+    margin-top: 0 !important;
+  }
+
+  .workprocess-scroll-area {
+    margin-top: 60px;
+    /* 🔥 cards konjam keezha */
+  }
+
+  /* card size reduce */
+  .workprocess-card {
+    width: 220px;
+    /* 🔥 width kammi */
+    height: 250px;
+    /* 🔥 height kammi */
+    padding: 20px;
+  }
+
+  /* title size reduce */
+  .workprocess-card-title {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  /* description size reduce */
+  .workprocess-card-description {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* icon size reduce */
+  .workprocess-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
+  }
+}
+
+
+/* 🔥 MOBILE – KILL GAP BELOW WHAT WE OFFER (REAL FIX) */
+@media (max-width: 480px) {
+
+  /* OFFER SECTION bottom FULL CUT */
+  .sw-offer-section {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* CICD SECTION TOP FULL CUT */
+  .cicd-flow-section {
+    padding-top: 0px !important;
+    margin-top: -20px !important;
+  }
+}
+
+
+@media (max-width:425px){
+
+.sw-header{
+  padding-top: 50px !important;
+}
+.webdesign-highlight-result{
+  padding-bottom: 30px;
+}
+}
+
+
+.highlight-website {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+
+  background: linear-gradient(90deg, #03045E 0%, #FF006E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+

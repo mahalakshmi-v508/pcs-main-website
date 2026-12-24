@@ -1,0 +1,664 @@
+:root {
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #D9D9D9;
+  --playfair-fonts: "Playfair Display", serif;
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+/* Global reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  
+}
+
+
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/OTF/Web/WFVisualSans-Light.woff2") format("woff2");
+  font-weight:200 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Custom font */
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/OTF/Web/WFVisualSans-Regular.woff2") format("woff2");
+  font-weight:300 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Custom font */
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/OTF/Web/WFVisualSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Custom font */
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/OTF/Web/WFVisualSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* TrainingHomeBanner.css */
+
+.train-home-ban-container {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 60px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header Navigation */
+.train-home-ban-header {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 16px;
+  padding:130px 0 0 0px;
+  position: relative;
+  z-index: 10;
+}
+
+.train-home-ban-back,
+.train-home-ban-home {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.train-home-ban-back:hover,
+.train-home-ban-home:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(1.1);
+}
+
+.train-home-ban-breadcrumb {
+ font-family: "WF Visual Sans" !important;
+   font-size: 16px;
+  color: #03045E;
+  font-weight: 500;
+}
+
+/* Main Content */
+.train-home-ban-content {
+  position: relative;
+  text-align: center;
+  padding:30px 0px 58px;
+  z-index: 5;
+}
+
+.train-home-ban-text {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.train-home-ban-title {
+   font-family: "WF Visual Sans" !important;
+
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #000;
+  margin: 0 0 24px 0;
+  letter-spacing: -2px;
+}
+
+.train-home-ban-highlight {
+    background: linear-gradient(90deg, #03045E, #FF006E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: var(--playfair-fonts);
+  color: #e91e63;
+  font-style: italic;
+  position: relative;
+}
+
+.train-home-ban-subtitle {
+    font-family: "WF Visual Sans" !important;
+  font-size: 16px;
+  color: black;
+  margin: 0 0 40px 0;
+  font-weight: 500;
+  /* line-height: 1.6; */
+}
+
+/* Buttons */
+.train-home-ban-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.train-home-ban-btn {
+  font-family: "WF Visual Sans";
+  padding: 12px 36px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+}
+
+.train-home-ban-btn-primary {
+  background: #001f5c;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 31, 92, 0.3);
+}
+
+.train-home-ban-btn-primary:hover {
+  background: #00153d;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 31, 92, 0.4);
+}
+
+.train-home-ban-btn-secondary {
+  /* background: #000000; */
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.train-home-ban-btn-secondary:hover {
+  background: #e5e5e6;
+  /* color: #fff; */
+  transform: translateY(-2px);
+}
+
+.train-home-ban-btn-icon {
+  display: inline-block;
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.train-home-ban-btn-primary:hover .train-home-ban-btn-icon {
+  transform: translateX(4px);
+}
+
+/* Avatar Decorations */
+.train-home-ban-avatar {
+  position: absolute;
+  /* border-radius: 50%; */
+  /* overflow: hidden; */
+  /* box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15); */
+  /* transition: transform 0.3s ease; */
+}
+
+.train-home-ban-avatar:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.train-home-ban-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.train-home-ban-avatar-1 {
+  width: 130px;
+  height: 130px;
+  top: -40px;
+  /* left: 80px; */
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+  /* padding: 4px; */
+  animation: train-home-ban-float 3s ease-in-out infinite;
+}
+
+.train-home-ban-avatar-2 {
+  width: 130px;
+  height: 130px;
+  top: 250px;
+  left: 180px;
+  /* background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); */
+  padding: 4px;
+  animation: train-home-ban-float 3.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.train-home-ban-avatar-3 {
+  width: 150px;
+  height: 150px;
+  top: 245px;
+  right: 200px;
+  /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
+  padding: 4px;
+  animation: train-home-ban-float 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.train-home-ban-avatar-4 {
+  width: 130px;
+  height: 130px;
+ top: -40px;
+  right: 140px;
+  /* background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); */
+  padding: 4px;
+  animation: train-home-ban-float 3.2s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Dimension Badge */
+.train-home-ban-dimension {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #00a8ff;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(0, 168, 255, 0.3);
+}
+
+/* Footer Categories */
+.train-home-ban-footer {
+  background: #001f5c;
+  color: #fff;
+  padding: 28px 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.train-home-ban-category {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.train-home-ban-category::after {
+  content: '•';
+  position: absolute;
+  right: -32px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.train-home-ban-category:last-child::after {
+  content: none;
+}
+
+.train-home-ban-category:hover {
+  color: #00a8ff;
+  transform: translateY(-2px);
+}
+
+.services-strip2 {
+  width: 100%;
+  background: #03045E;
+  border-top: 1px solid #7D7D7D;
+  border-bottom: 1px solid #7D7D7D;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 20px;
+}
+
+.strip-track2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 35px;
+  font-size: 18px;
+  font-weight: 400;
+  color: white;
+  animation: scroll-left 22s linear infinite;
+}
+
+.services-strip2,
+.strip-track2,
+.services-strip2 span {
+  font-family: "WF Visual Sans" !important;
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Dots style */
+.services-strip2 .dot {
+  font-size: 25px;
+  margin: 0 10px;
+}
+
+/* Hover Stop Scroll */
+.services-strip2:hover .strip-track2 {
+  animation-play-state: paused;
+}
+
+
+
+
+/* Animations */
+@keyframes train-home-ban-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .train-home-ban-title {
+    font-size: 56px;
+  }
+  
+  .train-home-ban-avatar {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  
+    .services-strip2 .dot {
+    font-size: 22px;
+    margin: 0 8px;
+  }
+  .train-home-ban-footer {
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .train-home-ban-title {
+    font-size: 42px;
+  }
+  
+  .services-strip2 {
+    padding: 8px;
+  }
+
+  .strip-track2 {
+    gap: 25px;
+    font-size: 14px;
+    animation: scroll-left 18s linear infinite;
+  }
+
+  .services-strip2 .dot {
+    font-size: 20px;
+    margin: 0 6px;
+  }
+  .train-home-ban-buttons {
+    flex-direction: column;
+  }
+  
+  .train-home-ban-btn {
+    width: 70%;
+    justify-content: center;
+  }
+  
+  .train-home-ban-footer {
+    gap: 24px;
+    font-size: 13px;
+  }
+  
+  .train-home-ban-category::after {
+    right: -16px;
+  }
+   .train-home-ban-avatar {
+    display: block;
+    width: 70px !important;
+    height: 70px !important;
+    opacity: 0.9;
+  }
+
+  .train-home-ban-avatar-1 {
+    top: 40px;
+    left: 10px;
+  }
+
+  .train-home-ban-avatar-2 {
+    top: 220px;
+    left: 10px;
+  }
+
+  .train-home-ban-avatar-3 {
+    top: 20px;
+    right: 10px;
+  }
+
+  .train-home-ban-avatar-4 {
+    top: 40px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .train-home-ban-header {
+    padding-top: 25px;
+
+  }
+
+  .train-home-ban-home, .train-home-ban-back svg{
+    width: 16px;
+    height: 16px;
+    margin-left: -30px;
+  }
+
+  .train-home-ban-breadcrumb {
+    font-size: 14px;
+  }
+      .services-strip2 {
+    padding: 6px;
+  }
+
+  .strip-track2 {
+    gap: 20px;
+    font-size: 12px;
+    animation: scroll-left 16s linear infinite;
+  }
+
+  .services-strip2 .dot {
+    font-size: 18px;
+    margin: 0 5px;
+  }
+ 
+  .train-home-ban-title {
+    font-size: 32px;
+  }
+  
+  .train-home-ban-subtitle {
+    font-size: 16px;
+  }
+  
+  .train-home-ban-footer {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .train-home-ban-category::after {
+    content: none;
+  }
+   .train-home-ban-avatar {
+    width: 65px !important;
+    height: 65px !important;
+    opacity: 0.95;
+  }
+
+  .train-home-ban-avatar-1 {
+    top: -35px;
+    left: 8px;
+  }
+
+  .train-home-ban-avatar-4 {
+    top: -35px;
+    right: 8px;
+  }
+
+  .train-home-ban-avatar-2 {
+    top: 230px;
+    left: 8px;
+  }
+
+  .train-home-ban-avatar-3 {
+    top: 230px;
+    right: 8px;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .train-home-ban-container {
+    padding-top: 56px; /* header height ku exact */
+  }
+
+  .train-home-ban-header{
+    padding-top:20px ;
+  }
+}
+
+@media (max-width: 480px) {
+  .train-home-ban-container {
+    padding-top: 52px;
+  }
+
+  .train-home-ban-content {
+    padding:20px 20px 0 20px;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .train-home-ban-buttons {
+    width: 100%;
+    max-width: 200px;      /* 🔥 fixed button width */
+    margin: 0 auto;
+    gap: 14px;
+  }
+
+  .train-home-ban-buttons > * {
+    width: 100% !important;
+    height: 46px !important;   /* 🔥 fixed height */
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+
+
+@media (max-width: 480px) {
+  .train-home-ban-buttons > * {
+    white-space: nowrap;     /* ❌ no second line */
+    overflow: hidden;
+    text-overflow: ellipsis; /* safety */
+    font-size: 14px;         /* 🔥 smaller font */
+    line-height: 1;
+  }
+}
+
+
+@media (max-width: 320px) {
+  .train-home-ban-buttons > * {
+    font-size: 16px !important;   /* 🔥 MUST */
+    white-space: nowrap !important;
+    line-height: 1;
+    padding: 0 16px !important;   /* text-ku space reduce */
+  }
+}
+
+/* 320px – FORCE ONE LINE */
+@media (max-width: 320px) {
+  .trainingpopular a,
+  .trainingpopular button {
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .train-home-ban-container {
+    min-height: auto;   /* 🔥 IMPORTANT */
+  }
+}
+
+@media (max-width: 480px) {
+  .services-strip2 {
+    margin-top: 30px;   /* 🔥 banner & strip gap */
+  }
+}
+
+/* Small phones (320px - 425px) */
+@media (min-width: 320px) and (max-width: 425px) {
+  .services-strip2 {
+    padding: 6px 6px !important;
+    margin-top: 20px !important;
+  }
+  .strip-track2 {
+    gap: 16px !important;
+    font-size: 12px !important;
+    /* Slower, smooth scroll for small phones */
+    animation: scroll-left 26s linear infinite !important;
+    -webkit-animation: scroll-left 26s linear infinite !important;
+    will-change: transform;
+    transform: translate3d(0,0,0);
+    -webkit-transform: translate3d(0,0,0);
+    animation-play-state: running !important;
+  }
+  .services-strip2 .dot {
+    font-size: 18px !important;
+    margin: 0 5px !important;
+  }
+  /* Pause on touch (mobile friendly) */
+  .services-strip2.touching .strip-track2 {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .strip-track2 {
+    animation: none !important;
+  }
+}

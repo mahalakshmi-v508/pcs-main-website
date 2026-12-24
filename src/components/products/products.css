@@ -1,0 +1,527 @@
+* { 
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-bg: #f4f7fb;
+  --main-text: #222222;
+  --primary-color: #007bff;
+  --secondary-color: #555555;
+  --button-primary: #101166;
+  --button-secondary: #D9D9D9;
+  --playfair-fonts: "Playfair Display", serif;
+  --heading-font-size: 32px;
+  --subheading-font-size: 24px;
+  --title-font-size: 20px;
+  --description-font-size: 16px;
+  --small-text-font-size: 14px;
+}
+
+/* Custom font */
+@font-face {
+  font-family: "WF Visual Sans";
+  src: url("/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+.product-main-heading {
+font-family: "WF Visual Sans";
+    font-size: 50px;
+    font-weight: 500;
+    color: rgb(26, 26, 46);
+    line-height: 64px;
+    max-width: 900px;
+    margin: 0px auto;
+    text-align: center;
+    margin-top: -30px;
+}
+
+
+@media (max-width: 768px) {
+  .product-main-heading {
+    font-size: 34px;
+    line-height: 44px;
+    margin-top: -10px;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-main-heading {
+    font-size: 28px;
+    line-height: 38px;
+  margin-top:-10px;
+  }
+  .product-page-container {
+    padding-top: -40px;
+}
+
+}
+
+/* optional – highlight word effect venumna */
+.product-main-heading span {
+  background: linear-gradient(90deg, #6a00ff, #ff2d55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+
+
+.product-page {
+  background-color: white;
+  padding-top: 100px; /* 🔥 navbar height adjust */
+}
+
+.product-page-container {
+  background-color: white;
+  padding: 120px 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.product-page-card {
+  background: #FCFCFD;
+  border: 1px solid rgb(225, 224, 224);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: 400px;
+}
+
+/* .product-page-card:hover {
+  background-color: #FCFCFD;
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+} */
+
+/* 🔥 FIXED: Image container maintains aspect ratio */
+.product-page-image {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  padding: 20px;
+}
+
+/* 🔥 FIXED: Image shows fully without cropping */
+.product-page-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.product-page-card:hover .product-page-image img {
+  transform: scale(1.05);
+}
+
+.product-page-content {
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-page-description {
+  font-family: "WF Visual Sans";
+  color: #7D7D7D;
+  font-weight: 400;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.product-page-title {
+  font-family: "WF Visual Sans";
+  color: black;
+  font-weight: 500;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.product-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.product-page-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+.product-page-demo-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.5);
+}
+
+.product-page-demo-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+}
+
+.product-page-learn-btn {
+  padding: 14px 40px;
+  background: transparent;
+  color: #667eea;
+  border: 2px solid #667eea;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.product-page-learn-btn:hover {
+  background: #667eea;
+  color: white;
+  transform: translateX(5px);
+}
+
+.product-page-tech-stack {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.product-page-tech-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s ease;
+}
+
+.product-page-tech-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #f5f5f5;
+  padding: 5px;
+}
+
+.product-page-tech-name {
+  font-family: "WF Visual Sans";
+  font-size: 12px;
+  font-weight: 500;
+  color: #555555;
+  text-align: center;
+  max-width: 60px;
+  word-wrap: break-word;
+}
+
+.product-page-tech-icon:hover {
+  transform: translateY(-3px);
+}
+
+.product-page-tech-icon:hover img {
+  transform: scale(1.1);
+}
+
+
+.product-page-tech-badge:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Laptop L (1440px and above) - Default styles apply */
+
+/* Laptop (1024px - 1439px) */
+@media (max-width: 1439px) {
+  .product-page-container {
+    padding: 100px 30px;
+  }
+ 
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  .product-page-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .product-page-image {
+    min-height: 350px;
+    padding:30px;
+  }
+ .product-page-image img {
+  width: 100%;
+  height: 100%;
+  object-fit:contain; /* Changed from cover to contain */
+  transition:transform 0.5s ease;
+}
+  .product-page-content {
+    padding: 40px 30px;
+  }
+
+  .product-page-title {
+    font-size: 28px;
+  }
+}
+
+/* Mobile L (425px - 767px) */
+@media (max-width: 767px) {
+  .product-page-container {
+    padding: 20px 20px;
+    gap: 30px;
+  }
+
+  .product-page-card {
+    grid-template-columns: 1fr;
+  }
+
+  .product-page-image {
+    min-height: 280px;
+    padding: 20px;
+  }
+ .product-page-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Changed from cover to contain */
+  transition: transform 0.5s ease;
+}
+  .product-page-content {
+    padding: 30px 25px;
+  }
+
+  .product-page-title {
+    font-size:30px;
+  }
+
+  .product-page-description {
+    font-size: 15px;
+  }
+
+  .product-page-tech-badge {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+ 
+}
+
+/* Mobile M (375px - 424px) */
+@media (max-width: 424px) {
+  .product-page-container {
+    padding: 0px 16px;
+  }
+
+  .product-page-image {
+    min-height: 250px;
+    padding: 15px;
+  }
+  .product-page-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Changed from cover to contain */
+  transition: transform 0.5s ease;
+}
+
+  .product-page-content {
+    padding: 25px 20px;
+  }
+
+  .product-page-title {
+    font-size:30px;
+  }
+
+  .product-page-description {
+    font-size: 14px;
+  }
+
+  .product-page-tech-badge {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile S (320px - 374px) */
+@media (max-width: 374px) {
+  .product-page-container {
+    padding: 0px 12px;
+  }
+
+  .product-page-image {
+    min-height: 220px;
+    padding: 12px;
+  }
+.product-page-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Changed from cover to contain */
+  transition: transform 0.5s ease;
+}
+  .product-page-content {
+    padding: 20px 16px;
+    gap: 15px;
+  }
+
+  .product-page-title {
+    font-size:30px;
+  }
+
+  .product-page-description {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .product-page-tech-badge {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .product-page-learn-btn {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 425px) {
+
+  .product-page-heading h1 {
+    font-size: clamp(30px, 7vw, 28px) !important;
+    line-height: 1.25 !important;
+    margin-top: 40px !important;
+    text-align: center;
+  }
+
+ 
+
+  /* execution word */
+  .product-page-heading h1 span[style*="Playfair"] {
+    font-size: clamp(30px, 7.5vw, 30px) !important;
+    line-height: 1.25 !important;
+  }
+}
+
+
+/* ==============================
+   PRODUCT PAGE – MOBILE TITLE 30PX
+============================== */
+
+@media (min-width: 320px) and (max-width: 480px) {
+
+  .product-hero-heading {
+    font-size: 30px !important;
+    line-height: 38px !important;
+  }
+
+  .product-hero-heading .heading-normal {
+    font-size: 30px !important;
+  }
+
+  .product-hero-heading span[style*="Playfair"] {
+    font-size: 30px !important;
+  }
+
+}
+
+/* ==============================
+   FEATURED BILLING CARD & BUTTONS
+   ============================== */
+
+.product-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.featured-pill-tag {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid #ddd6fe;
+}
+
+.product-card-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-card-watch-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  transition: all 0.25s ease;
+}
+
+.btn-card-watch-demo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.55);
+}
+
+.card-watch-demo-badge {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s ease;
+}
+
+.product-page-card:hover .card-watch-demo-badge {
+  background: #4f46e5;
+  transform: scale(1.05);
+}
+
+.product-card-billing-featured {
+  border-color: #c7d2fe;
+}
+

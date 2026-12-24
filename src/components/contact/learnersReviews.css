@@ -1,0 +1,194 @@
+:root {
+  --playfair-fonts: "Playfair Display", serif;
+}
+
+/* ================= SECTION ================= */
+.learnreviews {
+  width: 100%;
+  background: #f5f5f5;
+  padding: clamp(32px, 4vw, 64px) 16px;
+  font-family: "WF Visual Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+.learnreviews-inner > :first-child {
+  margin-top: -10px;   /* 🔥 button mela pogum */
+}
+
+/* ================= INNER ================= */
+.learnreviews-inner {
+  max-width: 1280px;           /* 🔥 769 → 2560 auto */
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 32px);
+  text-align: center;
+}
+
+/* ================= HEADING ================= */
+
+
+.successlearnreviews-title {
+  font-family: "WF Visual Sans";
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0;
+  color: #020617;
+  
+}
+
+.successlearnreviews-title-highlight {
+  display: inline-block;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.15;
+  font-family: var(--playfair-fonts);
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(90deg, #03045e, #ff006e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================= CAROUSEL ================= */
+.learnreviews-carousel {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.learnreviews-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.learnreviews-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 24px);
+  will-change: transform;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ================= CARD ================= */
+.learnreviews-card {
+  flex: 0 0 auto;
+  width: clamp(260px, 30vw, 380px);   /* 🔥 auto scale */
+  background: #f9fafb;
+  border-radius: 24px;
+  padding: 26px 26px 22px;
+  min-height: unset;         /* ⬅️ reduced */
+  text-align: left;
+  /* min-height: 180px; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(2, 6, 23, 0.08);
+}
+
+.learnreviews-card-quoteMark {
+  font-size: 60px;
+  color: #1d4ed8;
+  line-height: 1;
+ margin-bottom: -19px;
+}
+
+.learnreviews-card-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+  margin-bottom: 18px;
+  font-family: "WF Visual Sans";
+  font-weight: 400;
+}
+
+/* ================= CARD FOOTER ================= */
+.learnreviews-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #03045e;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.learnreviews-card-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  font-family: "WF Visual Sans";
+}
+
+.learnreviews-card-role {
+  font-size: 14px;
+  color: #7d7d7d;
+  font-family: "WF Visual Sans";
+  font-weight: 400;
+}
+
+/* ================= NAV ================= */
+.learnreviews-nav {
+  margin-top: clamp(24px, 4vw, 36px);
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.learnreviews-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #03045e;
+  color: #f9fafb;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.learnreviews-nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.25);
+  background: #1d1b7a;
+}
+
+.learnreviews-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ================= MOBILE ONLY ================= */
+@media (max-width: 768px) {
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  .learnreviews {
+    padding: 50px 16px 50px;
+  }
+
+  .learnreviews-card {
+    width: 100%;
+  }
+}
+
+/* ================= ACCESSIBILITY ================= */
+@media (prefers-reduced-motion: reduce) {
+  .learnreviews-carousel-track {
+    transition: none;
+  }
+}
