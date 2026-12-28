@@ -44,7 +44,7 @@ export default function OurWorkExplore() {
 
     return () => observer.disconnect();
   }, []);
-  function startCounting() {
+  function startCounting(){
     let current = 0;
     const maxYears = 6;
     const maxProjects = 50;

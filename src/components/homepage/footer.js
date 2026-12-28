@@ -36,7 +36,7 @@ function Footer() {
 
 
             <p className="footer-sub">
-              Feel free to reach our if you want to <br />
+              Feel free to reach out if you want to <br />
               collaborate with us, or simply have a chat
             </p>
           </div>
@@ -166,7 +166,7 @@ function Footer() {
         <div className="footer-divider" />
 
         <p className="footer-copy">
-          Copyright PCS Technology © {currentYear}.
+          Copyright PCS Technology © {currentYear}.{" "}
           <span className="rights">All Rights Reserved</span>
         </p>
 

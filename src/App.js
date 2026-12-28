@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 
-import Banner from "./components/homepage/banner";
+import HomePage from "./components/homepage/HomePage";
 import Header from "./components/homepage/header";
 import AboutBanner from "./components/aboutpage/aboutbanner";
 import Footer from "./components/homepage/footer";
@@ -70,7 +70,7 @@ useEffect(() => {
           path="/"
           element={
             <MainLayout>
-              <Banner />
+              <HomePage />
             </MainLayout>
           }
         />
