@@ -170,7 +170,7 @@ export default function ProductsStrategicSection({
 
         const DIM_OPACITY = 0.22;
         const CARD_DUR = 2.8;
-        const STAGE_STEP = 2.7;
+        const STAGE_STEP = 1.45;
         const FIRST_START = 0.25;
 
         const tl = gsap.timeline({
@@ -189,12 +189,12 @@ export default function ProductsStrategicSection({
         tl.to({}, { duration: FIRST_START }, 0);
 
         // While Card 1 travels bottom -> top, all other titles
-        // fade slowly & linearly from 1 -> 0.22
+        // fade slowly & linearly from 1 -> 0.22 before Card 2 enters
         const nonFirstWords = words.slice(1);
         if (nonFirstWords.length > 0) {
           tl.to(
             nonFirstWords,
-            { opacity: DIM_OPACITY, duration: 1.95, ease: "none" },
+            { opacity: DIM_OPACITY, duration: 1.05, ease: "none" },
             FIRST_START
           );
         }
@@ -244,15 +244,15 @@ export default function ProductsStrategicSection({
 
           // Overlapping cross-fade to next product title as next card enters from bottom
           if (idx < cards.length - 1) {
-            const transitionStart = cardStart + STAGE_STEP - 0.3;
+            const transitionStart = cardStart + STAGE_STEP - 0.1;
             tl.to(
               words[idx],
-              { opacity: DIM_OPACITY, duration: 1.25, ease: "sine.inOut" },
+              { opacity: DIM_OPACITY, duration: 0.9, ease: "sine.inOut" },
               transitionStart
             ).to(
               words[idx + 1],
-              { opacity: 1, duration: 1.25, ease: "sine.inOut" },
-              transitionStart + 0.2
+              { opacity: 1, duration: 0.9, ease: "sine.inOut" },
+              transitionStart + 0.15
             );
           }
         });
@@ -280,8 +280,8 @@ export default function ProductsStrategicSection({
       };
     };
 
-    const desktopScroll = `${Math.max(640, pillars.length * 220)}%`;
-    const mobileScroll = `${Math.max(540, pillars.length * 185)}%`;
+    const desktopScroll = `${Math.max(480, pillars.length * 145)}%`;
+    const mobileScroll = `${Math.max(420, pillars.length * 125)}%`;
 
     // Desktop & laptop
     mm.add("(min-width: 901px)", () => buildTimeline(desktopScroll, false));
