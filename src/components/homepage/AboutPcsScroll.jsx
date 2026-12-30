@@ -214,10 +214,7 @@ export default function AboutPcsScroll() {
               transform: `translate3d(0, ${titleTranslateY}vh, 0) scale(${titleScale})`,
             }}
           >
-            <span className="text-[#060830]">ABOUT </span>
-            <span className="bg-gradient-to-r from-[#19159c] via-[#4a28cf] to-[#7c3aed] bg-clip-text text-transparent">
-              PCS
-            </span>
+            <span className="text-[#060830]">ABOUT PCS</span>
           </h2>
 
           {/* Per-Letter 360° Magnetic Assembly Copy */}
@@ -244,11 +241,7 @@ export default function AboutPcsScroll() {
                     return (
                       <span
                         key={letter.idx}
-                        className={`inline-block will-change-transform ${
-                          word.accent
-                            ? "bg-gradient-to-r from-[#4b1ea8] via-[#9c1fa0] to-[#e11d74] bg-clip-text pr-[1.5px] font-serif font-semibold italic text-transparent"
-                            : "pr-[0.5px]"
-                        }`}
+                        className="inline-block pr-[0.5px] will-change-transform"
                         style={{
                           opacity: p,
                           transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`,
