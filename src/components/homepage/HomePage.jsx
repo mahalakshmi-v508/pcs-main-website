@@ -34,6 +34,7 @@ import HeroCodeLaptop3D from "./HeroCodeLaptop3D";
 import AboutPcsScroll from "./AboutPcsScroll";
 import ServicesScrollShowcase from "./ServicesScrollShowcase";
 import RecentLaunchesAccordion from "./RecentLaunchesAccordion";
+import ProcessRobotScroll from "./ProcessRobotScroll";
 import projTamilSiragam from "../assets/explore/PCS-PROJECT-IMG-TS1.webp";
 import projGraceCabs from "../assets/explore/PCS-PROJECT-IMG-GC2.webp";
 import projLhome from "../assets/explore/PCS-PROJECT-IMG-LH3.webp";
@@ -367,7 +368,6 @@ export default function HomePage() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeProductIdx, setActiveProductIdx] = useState(0);
   const [statsRange, setStatsRange] = useState("today");
-  const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [aboutTilt, setAboutTilt] = useState({ rx: 0, ry: 0, hovering: false });
 
@@ -977,84 +977,9 @@ export default function HomePage() {
       <RecentLaunchesAccordion />
 
       {/* =================================================================
-          7. DELIVERY BLUEPRINT — Clean Blue & Cyan Connected Timeline
+          7. HOW WE WORK — Dark Cosmic Robot Pulling 4 Delivery Cards
           ================================================================= */}
-      <section className="border-y border-[#1d5eff]/10 bg-[#f4f8ff] py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="pcs-reveal mb-12 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#1d5eff]/20 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-[#1447e6] shadow-sm">
-                How We Work
-              </span>
-              <h2 className="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-[#07163b] sm:text-5xl">
-                Built for calm,{" "}
-                <span className="bg-gradient-to-r from-[#1d5eff] to-[#00b4d8] bg-clip-text font-serif font-semibold italic pr-1 text-transparent">
-                  predictable
-                </span>{" "}
-                delivery
-              </h2>
-            </div>
-            <p className="max-w-md text-[15.5px] leading-relaxed text-[#435275]">
-              Clear milestones, direct engineer communication, and measurable
-              progress at every stage from kickoff to launch.
-            </p>
-          </div>
-
-          <div className="pcs-reveal relative">
-            <div
-              className="pointer-events-none absolute left-10 right-10 top-11 hidden h-[2px] bg-gradient-to-r from-[#1d5eff]/25 via-[#00d4e8]/60 to-[#1d5eff]/25 lg:block"
-              aria-hidden="true"
-            />
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PROCESS_STEPS.map((step, idx) => {
-                const active = activeStepIdx === idx;
-                return (
-                  <div
-                    key={step.num}
-                    onMouseEnter={() => setActiveStepIdx(idx)}
-                    onClick={() => setActiveStepIdx(idx)}
-                    className={`relative z-10 flex cursor-pointer flex-col rounded-[26px] border p-6 transition-all duration-300 ${
-                      active
-                        ? "-translate-y-1.5 border-[#1d5eff]/40 bg-gradient-to-br from-[#061848] to-[#0b3b75] text-white shadow-[0_22px_48px_-20px_rgba(6,24,72,0.42)]"
-                        : "border-[#dce6f7] bg-white text-[#07163b] hover:-translate-y-1 hover:border-[#1d5eff]/35 hover:shadow-card"
-                    }`}
-                  >
-                    <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl text-[13px] font-bold transition-all duration-300 ${
-                        active
-                          ? "bg-[#00e5ff] text-[#04152e] shadow-[0_0_20px_rgba(0,229,255,0.45)]"
-                          : "bg-[#eaf2ff] text-[#1447e6]"
-                      }`}
-                    >
-                      {step.num}
-                    </span>
-                    <h3 className="mt-5 text-[20px] font-bold tracking-tight">
-                      {step.title}
-                    </h3>
-                    <p
-                      className={`mt-2.5 text-[14px] leading-relaxed ${
-                        active ? "text-cyan-50/80" : "text-[#4f5f82]"
-                      }`}
-                    >
-                      {step.desc}
-                    </p>
-                    <div
-                      className={`mt-auto border-t border-dashed pt-4 text-xs font-semibold ${
-                        active
-                          ? "mt-6 border-cyan-300/25 text-[#00f0ff]"
-                          : "mt-6 border-[#dce6f7] text-[#1447e6]"
-                      }`}
-                    >
-                      Deliverable · {step.deliverable}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProcessRobotScroll />
 
       {/* =================================================================
           8. CLIENT VOICES — Trust Anchor + Layered Partner Quote Deck

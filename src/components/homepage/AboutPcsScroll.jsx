@@ -47,6 +47,66 @@ const COPY_WORDS = [
 
 const FULL_COPY = COPY_WORDS.map((w) => w.text).join(" ");
 
+// Geometric shard slices that fly in separately and assemble seamlessly into solid "6+" / "20+"
+const NUMERAL_SHARDS = [
+  { clip: "polygon(0% 0%, 44% 0%, 36% 52%, 0% 48%)", dx: -135, dy: -110, rot: -42, start: 0.48 },
+  { clip: "polygon(43% 0%, 76% 0%, 68% 50%, 35% 52%)", dx: 24, dy: -130, rot: 26, start: 0.51 },
+  { clip: "polygon(75% 0%, 100% 0%, 100% 54%, 67% 50%)", dx: 138, dy: -90, rot: 38, start: 0.54 },
+  { clip: "polygon(0% 47%, 36% 51%, 40% 100%, 0% 100%)", dx: -132, dy: 96, rot: -34, start: 0.52 },
+  { clip: "polygon(35% 51%, 68% 49%, 64% 100%, 39% 100%)", dx: -16, dy: 120, rot: 22, start: 0.55 },
+  { clip: "polygon(67% 49%, 100% 53%, 100% 100%, 63% 100%)", dx: 140, dy: 102, rot: 35, start: 0.58 },
+];
+
+const NUMERAL_TEXT_CLASS =
+  "inline-block bg-gradient-to-br from-[#1d1c98] via-[#4a2ed4] to-[#7c3aed] bg-clip-text text-[3.1rem] font-extrabold leading-none tracking-[-0.03em] text-transparent sm:text-[3.9rem] lg:text-[4.35rem]";
+
+function ShatteredNumeral({ text, progress, offset = 0 }) {
+  // Check if all shards finished locking together so we cross-fade to single crisp glyph (zero hairline seam)
+  const finalSolid = clamp((progress - (0.76 + offset)) / 0.08, 0, 1);
+
+  return (
+    <span className="relative inline-block select-none">
+      {/* Final razor-sharp solid numeral once shards lock */}
+      <span className={NUMERAL_TEXT_CLASS} style={{ opacity: finalSolid }}>
+        {text}
+      </span>
+
+      {/* 6 individual flying shard pieces snapping together from all directions */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ opacity: 1 - finalSolid * 0.999 }}
+      >
+        {NUMERAL_SHARDS.map((shard, idx) => {
+          const p = easeOutCubic(
+            clamp((progress - (shard.start + offset)) / 0.24, 0, 1)
+          );
+          const dirFlip = offset > 0 && idx % 2 === 0 ? -1 : 1;
+          const tx = (1 - p) * shard.dx * dirFlip;
+          const ty = (1 - p) * shard.dy;
+          const rot = (1 - p) * shard.rot * dirFlip;
+          const sc = 0.5 + p * 0.5;
+
+          return (
+            <span
+              key={idx}
+              className={`absolute inset-0 will-change-transform ${NUMERAL_TEXT_CLASS}`}
+              style={{
+                clipPath: shard.clip,
+                WebkitClipPath: shard.clip,
+                opacity: p,
+                transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`,
+              }}
+            >
+              {text}
+            </span>
+          );
+        })}
+      </span>
+    </span>
+  );
+}
+
 export default function AboutPcsScroll() {
   const navigate = useNavigate();
   const wrapperRef = useRef(null);
@@ -121,10 +181,17 @@ export default function AboutPcsScroll() {
   const titleTranslateY = (1 - titlePhase) * 23;
   const titleScale = 1.8 - titlePhase * 0.8;
 
-  // Staggered reveal for cards and CTAs (buttons appear clearly well before scroll ends)
-  const card1Phase = easeOutCubic(clamp((progress - 0.5) / 0.22, 0, 1));
-  const card2Phase = easeOutCubic(clamp((progress - 0.54) / 0.22, 0, 1));
-  const ctaPhase = easeOutCubic(clamp((progress - 0.58) / 0.22, 0, 1));
+  // Separate 360° magnetic assembly phases for every part below the paragraph
+  const partP = (start, dur = 0.24) => easeOutCubic(clamp((progress - start) / dur, 0, 1));
+  const card1BoxP = partP(0.46, 0.24);
+  const card1LblP = partP(0.58, 0.22);
+
+  const card2BoxP = partP(0.50, 0.24);
+  const card2LblP = partP(0.62, 0.22);
+
+  const knowBtnP = partP(0.60, 0.22);
+  const discussBtnP = partP(0.64, 0.22);
+  const discussIconP = partP(0.68, 0.2);
 
   // Keeps letters hidden cleanly on Stage 1 before scroll begins
   const copyWrapOpacity = clamp((progress - 0.12) / 0.1, 0, 1);
@@ -196,19 +263,23 @@ export default function AboutPcsScroll() {
             ))}
           </p>
 
-          {/* Two Floating White Stat Cards gliding together from left & right */}
-          <div className="mt-7 grid w-full max-w-[660px] grid-cols-1 gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-5">
+          {/* Two Floating White Stat Cards — every card, numeral & label flies in separately and snaps together! */}
+          <div className="mt-6 grid w-full max-w-[700px] grid-cols-1 gap-3.5 sm:mt-7 sm:grid-cols-2 sm:gap-5">
             <div
               className="flex flex-col items-center justify-center rounded-[22px] border border-white/90 bg-white/92 px-8 py-4 shadow-[0_20px_48px_-24px_rgba(24,18,102,0.22)] backdrop-blur-sm will-change-transform sm:py-5"
               style={{
-                opacity: card1Phase,
-                transform: `translate3d(${(1 - card1Phase) * -52}px, ${(1 - card1Phase) * 20}px, 0)`,
+                opacity: card1BoxP,
+                transform: `translate3d(${(1 - card1BoxP) * -170}px, ${(1 - card1BoxP) * 110}px, 0) rotate(${(1 - card1BoxP) * -14}deg) scale(${0.65 + card1BoxP * 0.35})`,
               }}
             >
-              <span className="bg-gradient-to-br from-[#1d1c98] via-[#4a2ed4] to-[#7c3aed] bg-clip-text text-[2.3rem] font-extrabold leading-none tracking-[-0.03em] text-transparent sm:text-[2.95rem]">
-                6+
-              </span>
-              <span className="mt-1.5 text-[13px] font-medium text-[#2c3154] sm:text-[14px]">
+              <ShatteredNumeral text="6+" progress={progress} offset={0} />
+              <span
+                className="mt-1.5 inline-block text-[13px] font-medium text-[#2c3154] will-change-transform sm:text-[14.5px]"
+                style={{
+                  opacity: card1LblP,
+                  transform: `translate3d(${(1 - card1LblP) * 70}px, ${(1 - card1LblP) * 65}px, 0) rotate(${(1 - card1LblP) * 8}deg)`,
+                }}
+              >
                 Years of Experience
               </span>
             </div>
@@ -216,31 +287,33 @@ export default function AboutPcsScroll() {
             <div
               className="flex flex-col items-center justify-center rounded-[22px] border border-white/90 bg-white/92 px-8 py-4 shadow-[0_20px_48px_-24px_rgba(24,18,102,0.22)] backdrop-blur-sm will-change-transform sm:py-5"
               style={{
-                opacity: card2Phase,
-                transform: `translate3d(${(1 - card2Phase) * 52}px, ${(1 - card2Phase) * 20}px, 0)`,
+                opacity: card2BoxP,
+                transform: `translate3d(${(1 - card2BoxP) * 170}px, ${(1 - card2BoxP) * 115}px, 0) rotate(${(1 - card2BoxP) * 14}deg) scale(${0.65 + card2BoxP * 0.35})`,
               }}
             >
-              <span className="bg-gradient-to-br from-[#1d1c98] via-[#4a2ed4] to-[#7c3aed] bg-clip-text text-[2.3rem] font-extrabold leading-none tracking-[-0.03em] text-transparent sm:text-[2.95rem]">
-                20+
-              </span>
-              <span className="mt-1.5 text-[13px] font-medium text-[#2c3154] sm:text-[14px]">
+              <ShatteredNumeral text="20+" progress={progress} offset={0.04} />
+              <span
+                className="mt-1.5 inline-block text-[13px] font-medium text-[#2c3154] will-change-transform sm:text-[14.5px]"
+                style={{
+                  opacity: card2LblP,
+                  transform: `translate3d(${(1 - card2LblP) * -75}px, ${(1 - card2LblP) * 65}px, 0) rotate(${(1 - card2LblP) * -8}deg)`,
+                }}
+              >
                 Successful Projects
               </span>
             </div>
           </div>
 
-          {/* Bottom CTA Row matching reference screenshot */}
-          <div
-            className="mt-5 flex flex-wrap items-center justify-center gap-6 will-change-transform sm:mt-6 sm:gap-9"
-            style={{
-              opacity: ctaPhase,
-              transform: `translate3d(0, ${(1 - ctaPhase) * 18}px, 0)`,
-            }}
-          >
+          {/* Bottom CTA Row — each button & arrow badge flies in separately and locks into place! */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-6 sm:mt-6 sm:gap-9">
             <button
               type="button"
               onClick={() => navigate("/aboutbanner")}
-              className="border-b-[1.5px] border-[#0a0f5c] pb-[2px] text-[14.5px] font-semibold text-[#0a0f5c] transition-colors duration-200 hover:border-[#7c3aed] hover:text-[#4a28cf] sm:text-[15.5px]"
+              style={{
+                opacity: knowBtnP,
+                transform: `translate3d(${(1 - knowBtnP) * -150}px, ${(1 - knowBtnP) * 70}px, 0) rotate(${(1 - knowBtnP) * -10}deg) scale(${0.7 + knowBtnP * 0.3})`,
+              }}
+              className="border-b-[1.5px] border-[#0a0f5c] pb-[2px] text-[14.5px] font-semibold text-[#0a0f5c] transition-colors duration-200 will-change-transform hover:border-[#7c3aed] hover:text-[#4a28cf] sm:text-[15.5px]"
             >
               Know More About Us
             </button>
@@ -248,9 +321,19 @@ export default function AboutPcsScroll() {
             <button
               type="button"
               onClick={() => navigate("/contact")}
-              className="group inline-flex items-center gap-3.5 rounded-full bg-[#dcdcd9]/95 py-1.5 pl-1.5 pr-6 text-[14px] font-semibold text-[#0b0e1e] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md sm:text-[14.5px]"
+              style={{
+                opacity: discussBtnP,
+                transform: `translate3d(${(1 - discussBtnP) * 150}px, ${(1 - discussBtnP) * 75}px, 0) rotate(${(1 - discussBtnP) * 10}deg) scale(${0.7 + discussBtnP * 0.3})`,
+              }}
+              className="group inline-flex items-center gap-3.5 rounded-full bg-[#dcdcd9]/95 py-1.5 pl-1.5 pr-6 text-[14px] font-semibold text-[#0b0e1e] shadow-sm transition-colors duration-200 will-change-transform hover:bg-white hover:shadow-md sm:text-[14.5px]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#070a4a] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[#4a28cf]">
+              <span
+                style={{
+                  opacity: discussIconP,
+                  transform: `translate3d(${(1 - discussIconP) * -45}px, ${(1 - discussIconP) * -30}px, 0) rotate(${(1 - discussIconP) * -90}deg) scale(${0.4 + discussIconP * 0.6})`,
+                }}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#070a4a] text-white transition-colors duration-200 will-change-transform group-hover:bg-[#4a28cf]"
+              >
                 <ArrowRight size={16} />
               </span>
               Let’s Discuss
